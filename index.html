@@ -1,70 +1,1759 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090713">
-<meta name="description" content="QUANG AI STUDIO — không gian tiền kỳ làm phim với nhiều mô hình AI.">
-<title>QUANG AI STUDIO vF — Multi-AI Film Studio</title>
-<style>
-:root{--bg:#090713;--panel:#171329;--line:#342b50;--text:#f7f3ff;--muted:#b7aecb;--a:#a879ff;--b:#e05bff;--good:#70e0ad;--warn:#ffc878;--bad:#ff8e9c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 8%,#30205a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}header{position:sticky;top:0;z-index:5;background:#0c0918ed;border-bottom:1px solid var(--line);padding:13px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(14px)}.logo{font-weight:900;font-size:clamp(18px,4vw,24px);letter-spacing:.5px}.logo span{color:var(--a)}.badge{font-size:11px;color:#d8baff;border:1px solid #7851ad;border-radius:30px;padding:3px 9px;margin-left:7px}main{max-width:1180px;margin:auto;padding:28px 18px 70px}.hero{padding:24px 0 27px}.eyebrow{letter-spacing:4px;color:#c59dff;font-weight:800;font-size:11px}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.06;margin:13px 0}.gradient{background:linear-gradient(90deg,#fff,#c58aff,#f08bff);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:780px}.layout{display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:start}.card{background:#171329ef;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:0 18px 55px #0005}.card h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:750;margin:14px 0 6px}textarea,select,input{width:100%;background:#0d0a19;color:var(--text);border:1px solid #493b68;border-radius:12px;padding:12px;font:inherit;outline:none}textarea{min-height:120px;resize:vertical}select:focus,textarea:focus,input:focus{border-color:var(--a);box-shadow:0 0 0 3px #a879ff22}.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;font-size:14px;cursor:pointer;color:white;background:linear-gradient(110deg,#8054e8,#d44ee7)}.btn.secondary{background:#28213d;border:1px solid #51436f}.btn.ghost{background:transparent;border:1px solid #655182;color:#e8d9ff}.btn:disabled{opacity:.5;cursor:wait}.full{width:100%;margin-top:15px}.hint{font-size:12px;color:var(--muted);margin-top:7px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:13px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#100d1d;color:var(--muted);margin-top:12px}.status.good{border-color:#367d62;color:#a8f0ce}.status.warn{border-color:#8d6938;color:#ffdfa9}.status.bad{border-color:#884454;color:#ffc1c9}.provider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.provider{padding:10px;border:1px solid var(--line);border-radius:12px;background:#100d1d;font-size:12px}.provider b{display:block;font-size:13px}.lamp{display:inline-block;width:7px;height:7px;border-radius:50%;background:#675d78;margin-right:5px}.lamp.on{background:var(--good);box-shadow:0 0 9px #70e0ad}.progress{height:7px;background:#0c0916;border-radius:20px;overflow:hidden;margin:10px 0 15px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8a5cf6,#e05bff);transition:width .3s}.stage{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #302743;color:var(--muted);font-size:13px}.stage:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:#514666;flex:none}.stage.done{color:var(--good)}.stage.done .dot{background:var(--good)}.stage.active{color:#eadcff}.stage.active .dot{background:var(--a);box-shadow:0 0 10px var(--a)}.notice{padding:12px 13px;border:1px solid #715a9a;border-radius:12px;background:#251a3b;color:#e4d5ff;font-size:12px;margin-top:14px}.output{margin-top:18px}.result-block{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:13px;background:#100d1d}.result-block h3{font-size:15px;margin:0 0 7px;color:#d6b7ff}.result-block pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 system-ui;color:#e4ddec;margin:0}.result-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:11px;color:#cdb5ff;border:1px solid #5d477d;border-radius:30px;padding:2px 8px}.hidden{display:none}footer{text-align:center;color:#827993;font-size:12px;margin-top:28px}.small{font-size:11px;color:#9389a6}@media(max-width:820px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}.provider-grid{grid-template-columns:1fr}.card{padding:17px}header{padding:11px 15px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUANG AI STUDIO v7.0 — AI FILM PRO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #06060b;
+      color: #f8fafc;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d16; }
+    ::-webkit-scrollbar-thumb { background: #3b3054; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6d28d9; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(168, 85, 247, 0.35); }
+      50% { box-shadow: 0 0 45px rgba(236, 72, 153, 0.6); }
+    }
+    .studio-glow { animation: pulseGlow 3s infinite ease-in-out; }
+    .cinema-canvas-container {
+      background: radial-gradient(circle at center, #141226 0%, #050509 100%);
+    }
+  </style>
 </head>
-<body>
-<header><div class="logo">✦ QUANG <span>AI STUDIO</span><span class="badge">vF · MULTI-AI</span></div><button class="btn secondary" onclick="document.querySelector('#idea').focus()">Tạo phim</button></header>
-<main>
-<section class="hero"><div class="eyebrow">MULTI-MODEL FILM PRE-PRODUCTION</div><h1>Một ý tưởng.<br><span class="gradient">Nhiều bộ não AI.</span></h1><p>Phối hợp nhiều nhà cung cấp AI cho từng công đoạn: viết kịch bản, đạo diễn phân cảnh và thiết kế prompt hình ảnh/video. Khóa API được giữ ở máy chủ, không đặt trong trình duyệt.</p></section>
-<div class="layout">
-<section class="card">
-<h2>🎬 Thiết lập dự án phim</h2>
-<label for="projectName">Tên dự án</label><input id="projectName" maxlength="80" placeholder="Ví dụ: Hành trình đến ngày mai">
-<div class="actions"><button class="btn secondary" type="button" onclick="saveProject()">💾 Lưu</button><button class="btn secondary" type="button" onclick="exportProject()">⇩ Xuất JSON</button><button class="btn secondary" type="button" onclick="$('importProject').click()">⇧ Nhập JSON</button><input id="importProject" type="file" accept="application/json,.json" hidden onchange="importProject(event)"></div>
-<div class="hint" id="saveStatus" aria-live="polite">Lưu trên trình duyệt hiện tại.</div>
-<label for="idea">Ý tưởng hoặc nội dung phim *</label><textarea id="idea" maxlength="12000" placeholder="Mô tả câu chuyện, nhân vật, bối cảnh hoặc thông điệp bạn muốn truyền tải..."></textarea>
-<div class="row"><div><label for="genre">Thể loại</label><select id="genre"><option>Phiêu lưu</option><option>Hành động</option><option>Tình cảm</option><option>Kinh dị</option><option>Khoa học viễn tưởng</option><option>Hài hước</option><option>Hoạt hình</option><option>Tài liệu</option></select></div><div><label for="length">Thời lượng</label><select id="length"><option value="30">30 giây</option><option value="60" selected>1 phút</option><option value="180">3 phút</option><option value="300">5 phút</option><option value="600">10 phút</option></select></div></div>
-<div class="row"><div><label for="look">Phong cách hình ảnh</label><select id="look"><option>Điện ảnh chân thực</option><option>Hoạt hình 3D</option><option>Anime</option><option>Hoạt hình 2D</option><option>Tài liệu</option><option>Cyberpunk</option><option>Fantasy</option></select></div><div><label for="voice">Giọng đọc</label><select id="voice"><option>Tiếng Việt — tự chọn</option><option>Giọng nữ</option><option>Giọng nam</option><option>Không cần lời đọc</option></select></div></div>
-<label for="provider">Chiến lược AI</label><select id="provider"><option value="auto">✦ Tự động phối hợp nhiều AI (khuyên dùng)</option><option value="openai">OpenAI cho cả 3 công đoạn</option><option value="gemini">Google Gemini cho cả 3 công đoạn</option><option value="anthropic">Anthropic Claude cho cả 3 công đoạn</option></select>
-<div class="hint">Tự động: OpenAI viết kịch bản · Gemini làm storyboard · Claude tạo prompt hình ảnh/video. Nếu một nhà cung cấp chưa có khóa, hệ thống thử nhà cung cấp khác đã cấu hình.</div>
-<button class="btn full" id="make" onclick="makeFilm()">✦ Bắt đầu quy trình Multi-AI</button>
-<button class="btn ghost full" type="button" onclick="makeOfflineDraft()">Tạo bản nháp offline (không dùng AI)</button>
-<div id="runStatus" class="status" aria-live="polite">Đang kiểm tra kết nối máy chủ...</div>
-</section>
-<aside class="card">
-<h2>🧠 Trung tâm AI</h2><div class="status" id="apiStatus">Đang kiểm tra cấu hình nhà cung cấp...</div>
-<div class="provider-grid"><div class="provider"><b><span class="lamp" id="lamp-openai"></span>OpenAI</b><span id="state-openai">Chưa rõ trạng thái</span><div class="small">Biên kịch</div></div><div class="provider"><b><span class="lamp" id="lamp-gemini"></span>Gemini</b><span id="state-gemini">Chưa rõ trạng thái</span><div class="small">Storyboard</div></div><div class="provider"><b><span class="lamp" id="lamp-anthropic"></span>Claude</b><span id="state-anthropic">Chưa rõ trạng thái</span><div class="small">Prompt hình ảnh</div></div></div>
-<h2 style="margin-top:22px">⚙️ Quy trình sản xuất</h2><div class="progress"><div class="bar" id="bar"></div></div><div id="stages"><div class="stage"><span class="dot"></span>1. Phân tích ý tưởng</div><div class="stage"><span class="dot"></span>2. Viết kịch bản — AI biên kịch</div><div class="stage"><span class="dot"></span>3. Storyboard — AI đạo diễn</div><div class="stage"><span class="dot"></span>4. Prompt hình ảnh/video — AI thiết kế</div><div class="stage"><span class="dot"></span>5. Hoàn tất hồ sơ tiền kỳ</div></div>
-<div class="notice"><b>Minh bạch:</b> vF kết nối API AI thật khi bạn cấu hình khóa ở Vercel. Phiên bản này tạo kịch bản, storyboard và prompt sản xuất; chưa tự render ảnh/video hoặc ghép MP4. Các dịch vụ tạo ảnh/video cần tích hợp riêng ở giai đoạn tiếp theo.</div>
-</aside></div>
-<section class="card output hidden" id="output"><div class="result-head"><h2>📽️ Hồ sơ tiền kỳ phim</h2><span class="tag" id="resultMode">MULTI-AI</span></div>
-<div class="result-block"><h3>1. Kịch bản</h3><div class="small" id="scriptProvider"></div><pre id="scriptResult"></pre></div>
-<div class="result-block"><h3>2. Storyboard / phân cảnh</h3><div class="small" id="storyProvider"></div><pre id="storyResult"></pre></div>
-<div class="result-block"><h3>3. Prompt hình ảnh & video</h3><div class="small" id="visualProvider"></div><pre id="visualResult"></pre></div>
-<label for="scriptEditor">Bản tổng hợp có thể chỉnh sửa</label><textarea id="scriptEditor" style="min-height:260px"></textarea>
-<div class="actions"><button class="btn" onclick="downloadScript()">⬇ Tải hồ sơ TXT</button><button class="btn secondary" onclick="copyScript()">Sao chép</button><button class="btn secondary" onclick="speak()">🔊 Nghe thử</button><button class="btn secondary" onclick="saveProject()">💾 Lưu dự án</button></div>
-</section>
-<footer>QUANG AI STUDIO · vF Multi-AI · Bản phát triển</footer>
-</main>
-<script>
-let currentMode='auto', outputs={script:'',storyboard:'',visual:''};const $=id=>document.getElementById(id);
-function projectData(){return {app:'QUANG AI STUDIO',version:3,savedAt:new Date().toISOString(),projectName:$('projectName').value,idea:$('idea').value,genre:$('genre').value,length:$('length').value,look:$('look').value,voice:$('voice').value,provider:$('provider').value,outputs,script:$('scriptEditor').value};}
-function applyProject(d){$('projectName').value=d.projectName||'';$('idea').value=d.idea||'';$('genre').value=d.genre||'Phiêu lưu';$('length').value=String(d.length||60);$('look').value=d.look||'Điện ảnh chân thực';$('voice').value=d.voice||'Tiếng Việt — tự chọn';$('provider').value=d.provider||'auto';outputs=d.outputs||{script:d.script||'',storyboard:'',visual:''};$('scriptEditor').value=d.script||[outputs.script,outputs.storyboard,outputs.visual].filter(Boolean).join('\n\n');renderOutputs();}
-function renderOutputs(){[['script','scriptResult'],['storyboard','storyResult'],['visual','visualResult']].forEach(([k,id])=>$(id).textContent=outputs[k]||'Chưa có nội dung.');$('output').classList.toggle('hidden',!Object.values(outputs).some(Boolean));}
-function saveProject(){try{localStorage.setItem('quang-ai-studio-project',JSON.stringify(projectData()));$('saveStatus').textContent='Đã lưu dự án trên trình duyệt này.';}catch(e){$('saveStatus').textContent='Không thể lưu trong trình duyệt.';}}
-function exportProject(){const blob=new Blob([JSON.stringify(projectData(),null,2)],{type:'application/json'});downloadBlob(blob,'quang-ai-studio-project.json');}
-function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);}
-function importProject(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='QUANG AI STUDIO')throw Error();applyProject(d);$('saveStatus').textContent='Đã nhập dự án. Bấm Lưu để lưu trên thiết bị.';}catch(e){alert('Tệp dự án không hợp lệ.');}ev.target.value='';};r.readAsText(f);}
-function setStatus(msg,type=''){const el=$('runStatus');el.textContent=msg;el.className='status '+type;}
-async function checkApi(){try{const r=await fetch('/api/generate',{method:'GET'});if(!r.ok)throw Error('API không phản hồi');const d=await r.json();$('apiStatus').textContent=d.ok?'Máy chủ AI đã sẵn sàng. Trạng thái khóa được kiểm tra an toàn phía máy chủ.':'Chưa sẵn sàng';for(const p of ['openai','gemini','anthropic']){$('lamp-'+p).classList.toggle('on',!!d.configured?.[p]);$('state-'+p).textContent=d.configured?.[p]?'Đã cấu hình API key':'Chưa cấu hình key';}if(!Object.values(d.configured||{}).some(Boolean)){$('apiStatus').textContent='Máy chủ đã chạy nhưng chưa có API key. Hãy thêm khóa trong Vercel Environment Variables.';$('apiStatus').className='status warn';}else $('apiStatus').className='status good';}catch(e){$('apiStatus').textContent='Chưa kết nối được /api/generate. Hãy triển khai bản vF lên Vercel và cấu hình API key.';$('apiStatus').className='status warn';['openai','gemini','anthropic'].forEach(p=>$('state-'+p).textContent='Chưa kết nối');}}
-function updateStage(n){const stages=[...document.querySelectorAll('.stage')];stages.forEach((s,i)=>{s.classList.toggle('done',i<n);s.classList.toggle('active',i===n);});$('bar').style.width=(n*20)+'%';}
-async function callAI(task,project){const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,project,provider:$('provider').value})});let d={};try{d=await r.json();}catch(e){}if(!r.ok)throw Error(d.error||`Lỗi API ${r.status}`);return d;}
-async function makeFilm(){const idea=$('idea').value.trim();if(!idea){alert('Hãy nhập ý tưởng phim trước.');$('idea').focus();return;}const btn=$('make');btn.disabled=true;btn.textContent='AI đang phối hợp...';outputs={script:'',storyboard:'',visual:''};$('output').classList.remove('hidden');renderOutputs();const project={name:$('projectName').value.trim(),idea,genre:$('genre').value,duration:Number($('length').value),look:$('look').value,voice:$('voice').value,sceneCount:Math.max(3,Math.min(16,Math.round(Number($('length').value)/30)))};try{
- updateStage(1);setStatus('Đang gửi ý tưởng đến AI biên kịch...');const a=await callAI('script',project);outputs.script=a.output;$('scriptProvider').textContent=`Nhà cung cấp: ${a.provider} · Mô hình: ${a.model}`;renderOutputs();updateStage(2);
- setStatus('Kịch bản đã có. AI đạo diễn đang chia cảnh...','good');const b=await callAI('storyboard',{...project,script:outputs.script});outputs.storyboard=b.output;$('storyProvider').textContent=`Nhà cung cấp: ${b.provider} · Mô hình: ${b.model}`;renderOutputs();updateStage(3);
- setStatus('Storyboard đã có. AI thiết kế đang viết prompt hình ảnh/video...','good');const c=await callAI('visual',{...project,script:outputs.script,storyboard:outputs.storyboard});outputs.visual=c.output;$('visualProvider').textContent=`Nhà cung cấp: ${c.provider} · Mô hình: ${c.model}`;renderOutputs();updateStage(5);
- $('resultMode').textContent=$('provider').value==='auto'?'AUTO MULTI-AI':$('provider').value.toUpperCase();$('scriptEditor').value=`QUANG AI STUDIO — HỒ SƠ TIỀN KỲ\nTên dự án: ${project.name||'Chưa đặt tên'}\nÝ tưởng: ${idea}\nThể loại: ${project.genre}\nThời lượng: ${project.duration} giây\nPhong cách: ${project.look}\n\n========== KỊCH BẢN (${a.provider}) ==========\n${outputs.script}\n\n========== STORYBOARD (${b.provider}) ==========\n${outputs.storyboard}\n\n========== PROMPT HÌNH ẢNH / VIDEO (${c.provider}) ==========\n${outputs.visual}`;setStatus('Hoàn tất 3 công đoạn Multi-AI. Bạn có thể chỉnh sửa và lưu hồ sơ.','good');$('output').scrollIntoView({behavior:'smooth',block:'start'});
- }catch(e){setStatus('Chưa hoàn tất: '+e.message,'bad');if(Object.values(outputs).some(Boolean)){$('scriptEditor').value=[outputs.script,outputs.storyboard,outputs.visual].filter(Boolean).join('\n\n');renderOutputs();} }finally{btn.disabled=false;btn.textContent='✦ Bắt đầu quy trình Multi-AI';}}
-function makeOfflineDraft(){const idea=$('idea').value.trim();if(!idea){alert('Hãy nhập ý tưởng phim trước.');return;}const t=`BẢN NHÁP OFFLINE — KHÔNG PHẢI NỘI DUNG DO AI TẠO\nÝ tưởng: ${idea}\nThể loại: ${$('genre').value}\nThời lượng: ${$('length').value} giây\n\nCẤU TRÚC GỢI Ý\n1. Mở đầu: giới thiệu nhân vật và bối cảnh.\n2. Biến cố: sự kiện làm thay đổi trạng thái ban đầu.\n3. Phát triển: nhân vật hành động, gặp trở ngại và khám phá thông tin.\n4. Cao trào: lựa chọn hoặc xung đột quan trọng nhất.\n5. Kết thúc: giải quyết xung đột và để lại dư âm.\n\nĐây là khung gợi ý cơ bản. Kết nối API AI để tạo kịch bản cá nhân hóa.`;outputs={script:t,storyboard:'',visual:''};$('scriptProvider').textContent='Tạo cục bộ trong trình duyệt — không gọi AI';renderOutputs();$('scriptEditor').value=t;setStatus('Đã tạo bản nháp offline. Nội dung này không phải kết quả AI.','warn');updateStage(5);}
-function downloadScript(){const t=$('scriptEditor').value;if(t)downloadBlob(new Blob([t],{type:'text/plain;charset=utf-8'}),'quang-ai-studio-ho-so.txt');}
-async function copyScript(){try{await navigator.clipboard.writeText($('scriptEditor').value);setStatus('Đã sao chép hồ sơ.','good');}catch(e){setStatus('Không thể tự sao chép. Hãy chọn nội dung trong ô chỉnh sửa.','warn');}}
-function speak(){const t=$('scriptEditor').value;if(!t)return;if(!('speechSynthesis'in window)){alert('Trình duyệt chưa hỗ trợ đọc văn bản.');return;}const u=new SpeechSynthesisUtterance(t.slice(0,5000));u.lang='vi-VN';speechSynthesis.cancel();speechSynthesis.speak(u);}
-window.addEventListener('DOMContentLoaded',()=>{try{const s=localStorage.getItem('quang-ai-studio-project');if(s){applyProject(JSON.parse(s));$('saveStatus').textContent='Đã khôi phục dự án gần nhất.';}}catch(e){}checkApi();});
-</script>
-</body></html>
+<body class="min-h-screen antialiased selection:bg-purple-600 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Secure AI configuration modal: secrets stay on the server -->
+  <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="bg-[#12121f] border border-purple-500/40 rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">🔐 Kết nối các bộ máy AI</h3>
+        <button id="close-api-modal" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-sm text-slate-300 mb-4">v7 không lưu API key trong trình duyệt. Hãy cấu hình khóa trong <b>Vercel → Project → Settings → Environment Variables</b>, sau đó redeploy.</p>
+      <div id="provider-status-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3 text-sm">Đang kiểm tra kết nối…</div>
+      </div>
+      <div class="rounded-xl bg-purple-950/30 border border-purple-500/30 p-4 text-xs text-slate-300 space-y-2">
+        <div><b>OPENAI_API_KEY</b> — biên kịch, cấu trúc câu chuyện</div>
+        <div><b>GEMINI_API_KEY</b> — storyboard, phân cảnh, prompt hình ảnh</div>
+        <div><b>ANTHROPIC_API_KEY</b> — rà soát logic, tính nhất quán nhân vật</div>
+        <div><b>KLING_API_KEY</b> — tạo video chuyển động thật</div>
+        <div class="pt-2 text-amber-200">Không dán khóa API vào mã HTML, ảnh chụp màn hình hoặc chat. Không có khóa nào được nhúng sẵn trong bản này.</div>
+      </div>
+      <div class="flex justify-end mt-4"><button id="refresh-api-status" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-xs font-bold text-white">↻ Kiểm tra lại kết nối</button></div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-[#090912]/90 backdrop-blur-xl border-b border-purple-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 via-pink-600 to-amber-500 flex items-center justify-center shadow-lg shadow-purple-600/30 font-black text-white text-lg">
+          4K
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-purple-200 to-pink-300 bg-clip-text text-transparent">
+              QUANG AI STUDIO v7.0
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-gradient-to-r from-amber-500/20 to-pink-500/20 text-amber-300 border border-amber-500/40">
+              4K ULTRA HD • 3840×2160
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">Xưởng Phim Hoạt Hình 4K Ultra HD — Đồng bộ Nhân Vật, Bối Cảnh & Giọng Đọc</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-open-api" class="px-3.5 py-2 rounded-xl bg-[#141424] hover:bg-[#1d1d33] border border-purple-500/30 text-xs font-semibold text-purple-200 flex items-center gap-1.5 transition">
+          <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>Cấu hình AI</span>
+        </button>
+        <button id="btn-save-project" class="px-3.5 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-xs font-bold text-purple-200 transition">
+          💾 Lưu Dự Án 4K
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- Step 1: 4K Character Cast Manager -->
+    <section class="bg-[#0e0e18] border border-purple-900/30 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-purple-400">Bước 1 • Khóa Tạo Hình 4K</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Dàn Diễn Viên & Nhân Vật Toàn Thân 4K</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="addPresetCharacter('hero')" class="px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-xs font-semibold text-indigo-200">+ Kiếm Sĩ Ánh Sáng</button>
+          <button onclick="addPresetCharacter('mage')" class="px-3 py-1.5 rounded-xl bg-pink-600/20 hover:bg-pink-600/30 border border-pink-500/40 text-xs font-semibold text-pink-200">+ Pháp Sư Tinh Vân</button>
+          <button onclick="addPresetCharacter('cyber')" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold text-emerald-200">+ Chiến Binh 4K</button>
+          <button onclick="addNewCustomCharacter()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-xs font-bold text-white shadow">+ Thêm Nhân Vật Mới</button>
+        </div>
+      </div>
+
+      <div id="character-cast-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Character cards injected dynamically -->
+      </div>
+    </section>
+
+    <!-- Step 2: 4K Auto Movie Director Prompt -->
+    <section class="bg-gradient-to-br from-[#121024] via-[#0e0e19] to-[#170e24] border border-purple-500/30 rounded-2xl p-5 sm:p-6 shadow-2xl studio-glow">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-pink-400">Bước 2 • Đạo Diễn AI 4K Ultra HD</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Tự Động Sản Xuất Phim Hoạt Hình 4K</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="aspect-ratio-select" class="bg-[#090912] border border-purple-500/40 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none">
+            <option value="16:9">Khung hình 16:9 • 4K UHD (3840×2160)</option>
+            <option value="9:16">Khung hình 9:16 • 4K Vertical (2160×3840)</option>
+          </select>
+          <select id="art-style-select" class="bg-[#090912] border border-purple-500/40 rounded-xl px-3 py-2 text-xs font-bold text-purple-200 outline-none">
+            <option value="wuxia4k">Núi Non Kiếm Hiệp Trung Hoa 4K (Donghua / Trương Nghệ Mưu)</option>
+            <option value="chinesecity4k">Đô Thị Trung Quốc Hiện Đại 4K (Trùng Khánh / Thượng Hải)</option>
+            <option value="ancientchina4k">Cổ Trấn & Hoàng Thành Trung Quốc 4K (Giang Nam / Tây An)</option>
+            <option value="chinacinema4k">Điện Ảnh Hoa Ngữ 4K (Cảnh Quay Kỳ Sơn & Đèn Lồng)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Chinese Cinema Preset Prompts -->
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-[11px] font-bold text-slate-400">Mẫu cảnh phim Trung Quốc:</span>
+        <button type="button" onclick="applyChinesePreset('wuxia_peak')" class="px-3 py-1 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/30 text-[11px] font-semibold text-purple-200 transition">
+          ⛰️ Kỳ Sơn Kiếm Hiệp & Biển Mây
+        </button>
+        <button type="button" onclick="applyChinesePreset('chongqing_cyber')" class="px-3 py-1 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/30 text-[11px] font-semibold text-cyan-200 transition">
+          🏙️ Đô Thị Trùng Khánh / Thượng Hải 4K
+        </button>
+        <button type="button" onclick="applyChinesePreset('jiangnan_lantern')" class="px-3 py-1 rounded-lg bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/30 text-[11px] font-semibold text-amber-200 transition">
+          🏮 Cổ Trấn Giang Nam & Lồng Đèn Đỏ
+        </button>
+      </div>
+
+      <textarea id="story-prompt-input" rows="3" placeholder="Nhập ý tưởng cảnh phim Trung Quốc 4K (VD: Hai kiếm khách đứng trên vách đá kỳ sơn Trương Gia Giới giữa biển mây, rồi chuyển cảnh xuống phố đêm Trùng Khánh rực rỡ ánh đèn...)" class="w-full bg-[#080810] border border-purple-500/30 focus:border-pink-500 rounded-xl p-4 text-sm text-white placeholder-slate-500 outline-none mb-4"></textarea>
+
+      <!-- 5-Step 4K Pipeline Progress Bar -->
+      <div id="pipeline-progress-box" class="hidden mb-4 bg-[#080811] border border-purple-500/30 rounded-xl p-4">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span id="pipeline-step-label" class="text-purple-300">Đang khởi tạo động cơ kết xuất 4K Ultra HD...</span>
+          <span id="pipeline-percent" class="text-pink-400">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="pipeline-bar" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2 text-[11px] text-slate-400">
+          <span class="px-2.5 py-1 rounded-lg bg-white/5">✨ Độ phân giải thực: 3840×2160 px</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/5">🎙️ Giọng đọc phân vai tiếng Việt</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/5">🎬 Xuất video 4K WebM 20Mbps</span>
+        </div>
+        <button id="btn-generate-4k-movie" onclick="handleStartAutoMovie()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-500 hover:via-pink-500 hover:to-amber-400 text-sm font-black text-white shadow-xl shadow-pink-600/25 transition transform active:scale-95">
+          🚀 Khởi Tạo & Kết Xuất Phim 4K
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: 4K Ultra HD Cinema Theater Viewport -->
+    <section class="bg-[#0b0b14] border border-purple-500/40 rounded-2xl p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-[11px] font-black uppercase tracking-wider text-white shadow">
+            RẠP CHIẾU PHIM 4K ULTRA HD
+          </span>
+          <span id="resolution-badge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+            4K UHD • 3840×2160 • 60FPS
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-play-pause" onclick="togglePlayback()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white shadow transition">
+            ▶️ Phát Phim 4K
+          </button>
+          <button onclick="restartMovie()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
+            ⏮️ Từ Đầu
+          </button>
+          <button onclick="capture4KFrame()" class="px-3.5 py-2 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-400/40 text-xs font-bold text-indigo-200 transition">
+            📸 Chụp ảnh 4K PNG
+          </button>
+          <button id="btn-export-4k-video" onclick="export4KVideo()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 hover:from-amber-400 hover:to-pink-500 text-xs font-black text-white shadow-lg transition">
+            🎬 Xuất Video 4K (.webm)
+          </button>
+        </div>
+      </div>
+
+      <!-- 4K Canvas Wrapper -->
+      <div class="cinema-canvas-container relative w-full rounded-2xl overflow-hidden border border-purple-500/30 flex items-center justify-center bg-black shadow-inner">
+        <canvas id="cinema-4k-canvas" width="3840" height="2160" class="w-full h-auto max-h-[72vh] object-contain block"></canvas>
+
+        <!-- HUD Overlay -->
+        <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
+          <span id="hud-scene-indicator" class="px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
+            Cảnh 1 / 4
+          </span>
+          <span id="hud-recording-badge" class="hidden px-3 py-1 rounded-lg bg-red-600/90 text-[11px] font-black text-white animate-pulse">
+            ● REC 4K ULTRA HD
+          </span>
+        </div>
+
+        <div class="absolute top-3 right-3 flex items-center gap-2">
+          <button id="btn-toggle-audio" onclick="toggleAudio()" class="px-3 py-1.5 rounded-lg bg-black/70 hover:bg-black/90 backdrop-blur-md border border-white/15 text-xs font-bold text-white transition">
+            🔊 Âm thanh & Giọng đọc: BẬT
+          </button>
+        </div>
+      </div>
+
+      <!-- Scene Timeline Scrubber -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div id="scene-pills-container" class="flex flex-wrap items-center gap-2">
+          <!-- Scene quick jump buttons -->
+        </div>
+        <div class="text-xs text-slate-400 font-medium">
+          Mẹo: Nhấn <strong class="text-purple-300">Xuất Video 4K (.webm)</strong> để ghi hình trực tiếp luồng 3840×2160 Ultra HD kèm nhạc nền.
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Scene Director & Dialogue Script Editor (Pure 4K) -->
+    <section class="bg-[#0e0e18] border border-purple-900/30 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Bước 3 • Biên Tập Kịch Bản 4K</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Danh Sách Phân Cảnh 4K & Lời Thoại Nhân Vật</h2>
+        </div>
+        <button onclick="addNew4KScene()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white shadow">
+          + Thêm Phân Cảnh 4K
+        </button>
+      </div>
+
+      <div id="scenes-editor-list" class="space-y-4">
+        <!-- Scene editor cards injected dynamically -->
+      </div>
+    </section>
+
+
+    <!-- v7 AI Film Pro: multi-provider pipeline + real Kling generation -->
+    <section class="bg-gradient-to-br from-[#15112a] via-[#0e0e19] to-[#1b1027] border border-pink-500/30 rounded-2xl p-5 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div><span class="text-[11px] font-bold uppercase tracking-widest text-pink-400">Bước 5 • Multi-AI Production</span><h2 class="text-lg sm:text-xl font-extrabold">Trung tâm AI & Hậu kỳ phim</h2><p class="text-xs text-slate-400 mt-1">OpenAI → Gemini → Claude → Kling AI. Mỗi công đoạn có thể chạy độc lập.</p></div>
+      </div>
+      <div id="v7-provider-summary" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-5">
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3 text-xs"><b>OpenAI</b><div class="text-slate-400 mt-1">Chưa kiểm tra</div></div>
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3 text-xs"><b>Gemini</b><div class="text-slate-400 mt-1">Chưa kiểm tra</div></div>
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3 text-xs"><b>Claude</b><div class="text-slate-400 mt-1">Chưa kiểm tra</div></div>
+        <div class="rounded-xl border border-white/10 bg-black/20 p-3 text-xs"><b>Kling AI</b><div class="text-slate-400 mt-1">Chưa kiểm tra</div></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-purple-500/25 bg-black/20 p-4">
+          <h3 class="font-bold text-sm mb-3">🎬 Tạo video AI từ phân cảnh</h3>
+          <label class="block text-xs text-slate-400 mb-1" for="kling-scene-select">Chọn phân cảnh</label>
+          <select id="kling-scene-select" class="w-full bg-[#090912] border border-purple-500/30 rounded-lg p-2.5 text-sm mb-3"></select>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <div><label class="block text-xs text-slate-400 mb-1" for="kling-duration">Thời lượng</label><select id="kling-duration" class="w-full bg-[#090912] border border-purple-500/30 rounded-lg p-2.5 text-sm"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+            <div><label class="block text-xs text-slate-400 mb-1" for="kling-resolution">Độ phân giải</label><select id="kling-resolution" class="w-full bg-[#090912] border border-purple-500/30 rounded-lg p-2.5 text-sm"><option>1080p</option><option>4k</option><option>720p</option></select></div>
+          </div>
+          <button id="btn-kling-generate" class="w-full rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-3 text-sm font-black">✨ Gửi cảnh sang Kling AI</button>
+          <p id="kling-task-status" class="text-xs text-slate-400 mt-3">Chưa có tác vụ Kling nào.</p>
+          <video id="kling-result-video" class="hidden w-full rounded-xl mt-3" controls playsinline></video>
+          <a id="kling-result-link" class="hidden text-xs text-cyan-300 underline mt-2" target="_blank" rel="noopener">Mở / tải video Kling đã tạo</a>
+        </div>
+        <div class="rounded-xl border border-purple-500/25 bg-black/20 p-4">
+          <h3 class="font-bold text-sm mb-3">🧩 Hồ sơ sản xuất & xuất dự án</h3>
+          <p class="text-xs text-slate-400 mb-3">Lưu dự án, kịch bản và storyboard để tiếp tục dựng phim hoặc chuyển sang phần mềm hậu kỳ.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-export-project-json" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold">⬇ Xuất dự án JSON</button>
+            <button id="btn-export-screenplay" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold">⬇ Xuất kịch bản TXT</button>
+            <button id="btn-export-storyboard" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold">⬇ Xuất storyboard CSV</button>
+          </div>
+          <div class="mt-4 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-xs text-amber-100">Lưu ý: canvas 4K hiện có là phim hoạt họa dựng trong trình duyệt. Video Kling là video AI thực tế, được tạo và tính phí riêng theo tài khoản Kling của bạn. Muốn ghép các clip thành phim dài, hãy tải clip về và dùng phần mềm hậu kỳ.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // QUANG AI STUDIO v7.0 — 4K ULTRA HD CINEMA ENGINE (3840x2160 / 2160x3840)
+    // CHINESE WUXIA MOUNTAINS, CHINESE URBAN CITIES & CHINESE CINEMA SHOTS
+    // =========================================================================
+
+    const STORAGE_KEY = 'quang_ai_studio_v7_ai_film_pro_cn';
+    const API_STORAGE_KEY = 'quang_ai_studio_gemini_key_legacy'; // legacy key is never used by v7
+
+    let state = {
+      aspectRatio: '16:9',
+      artStyle: 'wuxia4k',
+      storyPrompt: 'Trên đỉnh vách đá kỳ sơn kiếm hiệp giữa biển mây cuồn cuộn, Lệnh Hồ Phong và Vãn Tình đối ẩm luận kiếm rồi bước xuống đô thị Trùng Khánh nhiều tầng rực rỡ ánh đèn đêm 4K.',
+      characters: [
+        {
+          id: 'char_1',
+          name: 'Lệnh Hồ Phong',
+          role: 'Kiếm Khách Kỳ Sơn',
+          hairColor: '#1e293b',
+          outfitColor: '#1e1b4b',
+          accentColor: '#38bdf8',
+          skinColor: '#fde68a',
+          customImage: null,
+          voicePitch: 0.94,
+          voiceRate: 1.0
+        },
+        {
+          id: 'char_2',
+          name: 'Vãn Tình',
+          role: 'Nữ Hiệp Giang Nam',
+          hairColor: '#be185d',
+          outfitColor: '#4c1d95',
+          accentColor: '#f59e0b',
+          skinColor: '#fef3c7',
+          customImage: null,
+          voicePitch: 1.24,
+          voiceRate: 1.04
+        }
+      ],
+      scenes: [
+        {
+          id: 'scene_1',
+          title: 'Toàn Cảnh Kỳ Sơn Kiếm Hiệp & Biển Mây',
+          shotType: 'Cảnh toàn cực rộng (Extreme Wide Wuxia Shot)',
+          bgPrompt: 'Chinese wuxia xianxia towering karst mountain peaks in mist and sea of clouds at dawn, ancient stone pavilion on cliff edge, dramatic Chinese cinema lighting, 4K UHD, no text',
+          bgTheme: 'wuxia_peak',
+          weather: 'energy',
+          speakerId: 'char_1',
+          dialogue: 'Nhìn kìa Vãn Tình, vạn trượng kỳ sơn xuyên mây, kiếm khí thiên thu đang hội tụ nơi đầu ngọn núi này!',
+          leftCharId: 'char_1',
+          leftAction: 'idle',
+          rightCharId: 'char_2',
+          rightAction: 'talk',
+          duration: 5.5
+        },
+        {
+          id: 'scene_2',
+          title: 'Phố Đêm Đô Thị Trùng Khánh / Thượng Hải',
+          shotType: 'Cảnh lia máy đô thị đa tầng (Multi-Level Chinese Urban Tracking Shot)',
+          bgPrompt: 'Chinese metropolis night scene inspired by Chongqing and Shanghai, layered elevated bridges, glowing cyan and gold lanterns and neon signs, misty river reflection, cinematic Chinese film 4K UHD, no text',
+          bgTheme: 'chongqing_urban',
+          weather: 'rain',
+          speakerId: 'char_2',
+          dialogue: 'Từ đỉnh núi tiên hiệp bước thẳng vào đô thị Trung Hoa phồn hoa rực rỡ, giang hồ hiện đại cũng cuộn trào sóng gió!',
+          leftCharId: 'char_1',
+          leftAction: 'walk',
+          rightCharId: 'char_2',
+          rightAction: 'talk',
+          duration: 6.0
+        },
+        {
+          id: 'scene_3',
+          title: 'Cầu Đá Cổ Trấn Giang Nam & Đèn Lồng',
+          shotType: 'Cảnh điện ảnh đối xứng cổ trang (Symmetrical Chinese Cinema Shot)',
+          bgPrompt: 'Ancient Chinese Jiangnan water town arched stone bridge at dusk, curved tiled roofs, rows of warm red lanterns reflecting on calm canal water, mist, Zhang Yimou cinema color grading, 4K UHD, no text',
+          bgTheme: 'jiangnan_town',
+          weather: 'sakura',
+          speakerId: 'char_1',
+          dialogue: 'Ánh đèn lồng soi bóng mặt nước Giang Nam, một kiếm phá tan mây mù — hôm nay ta cùng ngươi phân định cao thấp!',
+          leftCharId: 'char_1',
+          leftAction: 'attack',
+          rightCharId: 'char_2',
+          rightAction: 'dash',
+          duration: 5.5
+        }
+      ]
+    };
+
+    // Runtime playback state
+    let isPlaying = false;
+    let currentSceneIndex = 0;
+    let sceneElapsed = 0;
+    let lastTimestamp = 0;
+    let audioEnabled = true;
+    let lastSpokenSceneId = null;
+    let audioCtx = null;
+    let bgmInterval = null;
+    let particles = [];
+    const loadedCharacterImages = {};
+
+    // DOM Elements
+    const canvas = document.getElementById('cinema-4k-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // =========================================================================
+    // INITIALIZATION & STORAGE
+    // =========================================================================
+    function initApp() {
+      try { localStorage.removeItem(API_STORAGE_KEY); } catch (_) {}
+      loadSavedProject();
+      updateApiStatusIndicator();
+      updateCanvasResolution();
+      initParticles();
+      renderCharacterCast();
+      renderScenesEditor();
+      renderScenePills();
+      bindEvents();
+      refreshKlingSceneOptions();
+      requestAnimationFrame(renderLoop);
+    }
+
+    function loadSavedProject() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length > 0) {
+            state = { ...state, ...parsed };
+          }
+        }
+      } catch (e) {
+        console.warn('Không thể tải dự án đã lưu:', e);
+      }
+      document.getElementById('aspect-ratio-select').value = state.aspectRatio;
+      document.getElementById('art-style-select').value = state.artStyle;
+      document.getElementById('story-prompt-input').value = state.storyPrompt;
+      preloadCharacterImages();
+    }
+
+    function saveProject() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast('💾 Đã lưu dự án phim 4K Ultra HD thành công!', 'success');
+      } catch (e) {
+        showToast('⚠️ Bộ nhớ trình duyệt đầy, không thể lưu ảnh lớn.', 'error');
+      }
+    }
+
+    function preloadCharacterImages() {
+      state.characters.forEach(char => {
+        if (char.customImage && !loadedCharacterImages[char.id]) {
+          const img = new Image();
+          img.onload = () => { loadedCharacterImages[char.id] = img; };
+          img.src = char.customImage;
+        }
+      });
+    }
+
+    function updateCanvasResolution() {
+      if (state.aspectRatio === '9:16') {
+        canvas.width = 2160;
+        canvas.height = 3840;
+        document.getElementById('resolution-badge').textContent = '4K UHD VERTICAL • 2160×3840 • 60FPS';
+      } else {
+        canvas.width = 3840;
+        canvas.height = 2160;
+        document.getElementById('resolution-badge').textContent = '4K UHD CINEMA • 3840×2160 • 60FPS';
+      }
+      initParticles();
+    }
+
+    // =========================================================================
+    // TOAST & MODAL HELPERS
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-[#16142b]/95 border-purple-500/50 text-purple-100'
+      };
+      el.className = `px-4 py-3 rounded-xl border text-xs font-bold shadow-2xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    let providerHealth = {};
+    function updateApiStatusIndicator() {
+      const dot = document.getElementById('api-status-dot');
+      const ready = Object.values(providerHealth).some(Boolean);
+      if (dot) dot.className = ready ? 'inline-block w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] mr-2' : 'inline-block w-2 h-2 rounded-full bg-amber-400 mr-2';
+    }
+
+    async function refreshProviderHealth() {
+      try {
+        const r = await fetch('/api/health', { headers: { 'Accept': 'application/json' } });
+        const data = await r.json();
+        providerHealth = data.providers || {};
+        const labels = { openai: 'OpenAI', gemini: 'Gemini', anthropic: 'Claude', kling: 'Kling AI' };
+        const html = Object.entries(labels).map(([key, label]) => `<div class="rounded-xl border ${providerHealth[key] ? 'border-emerald-500/30' : 'border-white/10'} bg-black/20 p-3 text-xs"><b>${label}</b><div class="mt-1 ${providerHealth[key] ? 'text-emerald-300' : 'text-slate-500'}">${providerHealth[key] ? '● Đã cấu hình trên máy chủ' : '○ Chưa cấu hình'}</div></div>`).join('');
+        const summary = document.getElementById('v7-provider-summary'); if (summary) summary.innerHTML = html;
+        const modalList = document.getElementById('provider-status-list'); if (modalList) modalList.innerHTML = html;
+      } catch (e) {
+        providerHealth = {};
+        const msg = '<div class="rounded-xl border border-rose-500/30 bg-rose-950/20 p-3 text-xs text-rose-200">Không kết nối được /api/health. Hãy chạy project qua Vercel hoặc môi trường Node hỗ trợ API routes; mở file HTML trực tiếp sẽ không có backend.</div>';
+        const summary = document.getElementById('v7-provider-summary'); if (summary) summary.innerHTML = msg;
+        const modalList = document.getElementById('provider-status-list'); if (modalList) modalList.innerHTML = msg;
+      }
+      updateApiStatusIndicator();
+    }
+
+
+    function bindEvents() {
+      document.getElementById('btn-open-api').onclick = async () => {
+        document.getElementById('api-modal').classList.remove('hidden');
+        document.getElementById('api-modal').classList.add('flex');
+        await refreshProviderHealth();
+      };
+      document.getElementById('close-api-modal').onclick = () => {
+        document.getElementById('api-modal').classList.add('hidden');
+        document.getElementById('api-modal').classList.remove('flex');
+      };
+      document.getElementById('refresh-api-status').onclick = refreshProviderHealth;
+      document.getElementById('btn-save-project').onclick = saveProject;
+      document.getElementById('aspect-ratio-select').onchange = (e) => {
+        state.aspectRatio = e.target.value; updateCanvasResolution(); showToast(`📐 Đã chuyển khung hình sang 4K (${state.aspectRatio})`, 'info');
+      };
+      document.getElementById('art-style-select').onchange = (e) => { state.artStyle = e.target.value; };
+      document.getElementById('story-prompt-input').oninput = (e) => { state.storyPrompt = e.target.value; };
+      document.getElementById('btn-kling-generate').onclick = generateSelectedSceneWithKling;
+      document.getElementById('btn-export-project-json').onclick = exportProjectJSON;
+      document.getElementById('btn-export-screenplay').onclick = exportScreenplayTXT;
+      document.getElementById('btn-export-storyboard').onclick = exportStoryboardCSV;
+      refreshProviderHealth();
+    }
+
+    // =========================================================================
+    // CHARACTER CAST MANAGER (4K ARTICULATED CHARACTERS)
+    // =========================================================================
+    function addPresetCharacter(type) {
+      const presets = {
+        hero: { name: 'Ryuji', role: 'Kiếm Sĩ Rồng Lửa', hairColor: '#ef4444', outfitColor: '#1f2937', accentColor: '#fbbf24', skinColor: '#fde68a', voicePitch: 0.9, voiceRate: 1.0 },
+        mage: { name: 'Seraphina', role: 'Nữ Thần Băng Giá', hairColor: '#67e8f9', outfitColor: '#1e3a8a', accentColor: '#e879f9', skinColor: '#fef3c7', voicePitch: 1.3, voiceRate: 1.05 },
+        cyber: { name: 'Zero-X', role: 'Chiến Binh Lượng Tử 4K', hairColor: '#a3e635', outfitColor: '#09090b', accentColor: '#22d3ee', skinColor: '#fed7aa', voicePitch: 0.85, voiceRate: 1.08 }
+      };
+      const p = presets[type] || presets.hero;
+      state.characters.push({
+        id: 'char_' + Date.now(),
+        ...p,
+        customImage: null
+      });
+      renderCharacterCast();
+      renderScenesEditor();
+      showToast(`✨ Đã thêm nhân vật 4K: ${p.name}`, 'success');
+    }
+
+    function addNewCustomCharacter() {
+      const idx = state.characters.length + 1;
+      state.characters.push({
+        id: 'char_' + Date.now(),
+        name: `Nhân Vật ${idx}`,
+        role: 'Diễn Viên Chính 4K',
+        hairColor: '#c084fc',
+        outfitColor: '#1e1b4b',
+        accentColor: '#f472b6',
+        skinColor: '#fde68a',
+        customImage: null,
+        voicePitch: 1.05,
+        voiceRate: 1.0
+      });
+      renderCharacterCast();
+      renderScenesEditor();
+    }
+
+    function removeCharacter(id) {
+      if (state.characters.length <= 1) {
+        showToast('⚠️ Cần giữ lại ít nhất 1 nhân vật trong phim 4K!', 'error');
+        return;
+      }
+      state.characters = state.characters.filter(c => c.id !== id);
+      const fallbackId = state.characters[0].id;
+      state.scenes.forEach(s => {
+        if (s.leftCharId === id) s.leftCharId = fallbackId;
+        if (s.rightCharId === id) s.rightCharId = fallbackId;
+        if (s.speakerId === id) s.speakerId = fallbackId;
+      });
+      renderCharacterCast();
+      renderScenesEditor();
+      renderScenePills();
+    }
+
+    function applyChinesePreset(presetKey) {
+      const presets = {
+        wuxia_peak: {
+          artStyle: 'wuxia4k',
+          storyPrompt: 'Cảnh quay điện ảnh Trung Hoa trên vách đá kỳ sơn kiếm hiệp giữa biển mây trắng xóa, tiếng thông reo và kiếm quang lóe sáng trên đỉnh núi cao 4K.',
+          scenes: [
+            {
+              id: 'scene_cn_1',
+              title: 'Kỳ Sơn Tuyệt Đỉnh & Mây Ngàn',
+              shotType: 'Cảnh toàn cảnh kỳ sơn (Wuxia Cliff Wide Shot)',
+              bgPrompt: 'Chinese wuxia mountain peaks piercing sea of clouds, pine trees on cliff, misty valleys, 4K cinema',
+              bgTheme: 'wuxia_peak',
+              weather: 'energy',
+              speakerId: state.characters[0]?.id || 'char_1',
+              dialogue: 'Đứng trên kỳ sơn vạn trượng, gió núi cuốn mây ngàn, thiên hạ kiếm đạo đều nằm trong tầm mắt!',
+              leftCharId: state.characters[0]?.id || 'char_1',
+              leftAction: 'idle',
+              rightCharId: state.characters[1]?.id || '',
+              rightAction: 'talk',
+              duration: 5.5
+            },
+            {
+              id: 'scene_cn_2',
+              title: 'Thác Nước & Cầu Treo Vách Núi',
+              shotType: 'Cảnh chuyển động theo nhân vật (Wuxia Tracking Shot)',
+              bgPrompt: 'Chinese wuxia waterfall canyon, wooden cliff walkway and stone arch bridge in mist, 4K UHD',
+              bgTheme: 'wuxia_peak',
+              weather: 'snow',
+              speakerId: state.characters[1]?.id || state.characters[0]?.id || 'char_2',
+              dialogue: 'Thác bạc đổ ngàn thước, khí thế như rồng bay — bước chân ngươi đã sẵn sàng chưa?',
+              leftCharId: state.characters[0]?.id || 'char_1',
+              leftAction: 'walk',
+              rightCharId: state.characters[1]?.id || '',
+              rightAction: 'dash',
+              duration: 5.5
+            }
+          ]
+        },
+        chongqing_urban: {
+          artStyle: 'chinesecity4k',
+          storyPrompt: 'Phim điện ảnh đô thị Trung Quốc hiện đại: đường cao tốc trên không, khu phố đa tầng Trùng Khánh và bờ sông Lujiazui Thượng Hải lung linh ánh đèn 4K.',
+          scenes: [
+            {
+              id: 'scene_cn_3',
+              title: 'Đại Lộ Đô Thị Trung Quốc Đa Tầng',
+              shotType: 'Cảnh góc cao đô thị (Chinese Megacity Aerial Shot)',
+              bgPrompt: 'Chinese modern city skyline at night, Chongqing layered buildings and Shanghai skyscrapers, glowing lights, 4K UHD',
+              bgTheme: 'chongqing_urban',
+              weather: 'rain',
+              speakerId: state.characters[0]?.id || 'char_1',
+              dialogue: 'Thành phố Trung Hoa đêm nay rực rỡ như dải ngân hà rơi xuống mặt đất, từng tầng ánh sáng đều ẩn chứa câu chuyện!',
+              leftCharId: state.characters[0]?.id || 'char_1',
+              leftAction: 'walk',
+              rightCharId: state.characters[1]?.id || '',
+              rightAction: 'talk',
+              duration: 5.5
+            },
+            {
+              id: 'scene_cn_4',
+              title: 'Bến Sông & Ánh Đèn Phồn Hoa',
+              shotType: 'Cảnh cận cảnh điện ảnh đô thị (Urban Cinema Medium Shot)',
+              bgPrompt: 'Chinese city riverfront promenade at night, warm amber and cyan lights reflecting on water, 4K UHD',
+              bgTheme: 'chongqing_urban',
+              weather: 'energy',
+              speakerId: state.characters[1]?.id || state.characters[0]?.id || 'char_2',
+              dialogue: 'Giữa nhịp sống hối hả của đô thị phương Đông hiện đại, ta vẫn giữ vững lời thề năm xưa!',
+              leftCharId: state.characters[0]?.id || 'char_1',
+              leftAction: 'idle',
+              rightCharId: state.characters[1]?.id || '',
+              rightAction: 'attack',
+              duration: 5.5
+            }
+          ]
+        },
+        jiangnan_lantern: {
+          artStyle: 'ancientchina4k',
+          storyPrompt: 'Cảnh quay phim cổ trang & điện ảnh Trung Hoa tại cổ trấn Giang Nam, mái ngói lưu ly, cầu đá cong và đèn lồng đỏ rực rỡ trong màn sương chiều 4K.',
+          scenes: [
+            {
+              id: 'scene_cn_5',
+              title: 'Cổ Trấn Giang Nam & Mái Ngói Lưu Ly',
+              shotType: 'Cảnh đối xứng điện ảnh cổ trang (Chinese Classical Cinema Shot)',
+              bgPrompt: 'Ancient Chinese Jiangnan town, curved tiled roofs, red lanterns, stone bridge over river at twilight, 4K UHD',
+              bgTheme: 'jiangnan_town',
+              weather: 'sakura',
+              speakerId: state.characters[1]?.id || state.characters[0]?.id || 'char_2',
+              dialogue: 'Đèn lồng đỏ thắp sáng bến nước cổ trấn, gió chiều thổi qua mái ngói lưu ly mang theo hương trà thanh khiết.',
+              leftCharId: state.characters[0]?.id || 'char_1',
+              leftAction: 'idle',
+              rightCharId: state.characters[1]?.id || '',
+              rightAction: 'talk',
+              duration: 5.5
+            }
+          ]
+        }
+      };
+
+      const chosen = presets[presetKey];
+      if (!chosen) return;
+      state.artStyle = chosen.artStyle;
+      state.storyPrompt = chosen.storyPrompt;
+      state.scenes = chosen.scenes;
+      currentSceneIndex = 0;
+      sceneElapsed = 0;
+      lastSpokenSceneId = null;
+
+      document.getElementById('art-style-select').value = state.artStyle;
+      document.getElementById('story-prompt-input').value = state.storyPrompt;
+      renderScenesEditor();
+      renderScenePills();
+      showToast('🎬 Đã áp dụng mẫu phân cảnh phim Trung Quốc 4K!', 'success');
+    }
+
+    function addNew4KScene() {
+      const c1 = state.characters[0]?.id || '';
+      const c2 = state.characters[1]?.id || '';
+      state.scenes.push({
+        id: 'scene_' + Date.now(),
+        title: `Phân Cảnh Trung Quốc 4K #${state.scenes.length + 1}`,
+        shotType: 'Cảnh toàn điện ảnh Trung Hoa (Chinese Cinema Wide Shot)',
+        bgPrompt: 'Chinese wuxia karst mountains and misty valley with ancient pavilion in 4K UHD',
+        bgTheme: 'wuxia_peak',
+        weather: 'sakura',
+        speakerId: c1,
+        dialogue: 'Kỳ sơn trùng điệp, ánh sáng 4K bừng lên giữa màn sương — hành trình tiếp tục!',
+        leftCharId: c1,
+        leftAction: 'idle',
+        rightCharId: c2,
+        rightAction: 'talk',
+        duration: 5.5
+      });
+      renderScenesEditor();
+      renderScenePills();
+      showToast('➕ Đã thêm phân cảnh phim Trung Quốc 4K mới!', 'success');
+    }
+
+    function delete4KScene(index) {
+      if (state.scenes.length <= 1) {
+        showToast('⚠️ Phim phải có ít nhất 1 phân cảnh 4K!', 'error');
+        return;
+      }
+      state.scenes.splice(index, 1);
+      if (currentSceneIndex >= state.scenes.length) currentSceneIndex = 0;
+      renderScenesEditor();
+      renderScenePills();
+    }
+
+    function updateSceneField(index, field, value) {
+      if (state.scenes[index]) {
+        state.scenes[index][field] = value;
+        if (field === 'title') renderScenePills();
+      }
+    }
+
+    function renderScenePills() {
+      refreshKlingSceneOptions();
+      const container = document.getElementById('scene-pills-container');
+      container.innerHTML = state.scenes.map((s, idx) => `
+        <button onclick="jumpToScene(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${idx === currentSceneIndex ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow' : 'bg-[#161626] text-slate-300 hover:bg-[#222238]'}">
+          Cảnh ${idx + 1}: ${s.title.slice(0, 22)}${s.title.length > 22 ? '...' : ''}
+        </button>
+      `).join('');
+    }
+
+    function jumpToScene(index) {
+      currentSceneIndex = index;
+      sceneElapsed = 0;
+      lastSpokenSceneId = null;
+      renderScenePills();
+      if (isPlaying) speakCurrentSceneDialogue();
+    }
+
+    function renderScenesEditor() {
+      const list = document.getElementById('scenes-editor-list');
+      const charOptions = (selectedId, allowEmpty = false) => {
+        let html = allowEmpty ? `<option value="">-- Không xuất hiện --</option>` : '';
+        html += state.characters.map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${c.name} (${c.role})</option>`).join('');
+        return html;
+      };
+
+      const actionOptions = (selected) => `
+        <option value="idle" ${selected === 'idle' ? 'selected' : ''}>Đứng thủ thế (Idle)</option>
+        <option value="talk" ${selected === 'talk' ? 'selected' : ''}>Diễn thuyết / Trò chuyện</option>
+        <option value="walk" ${selected === 'walk' ? 'selected' : ''}>Bước tới (Walk)</option>
+        <option value="attack" ${selected === 'attack' ? 'selected' : ''}>Tung chiêu thức 4K (Attack)</option>
+        <option value="dash" ${selected === 'dash' ? 'selected' : ''}>Lướt tốc độ cao (Dash)</option>
+      `;
+
+      list.innerHTML = state.scenes.map((scene, idx) => `
+        <div class="bg-[#131320] border border-purple-500/25 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-600/30 border border-purple-500/40 text-xs font-black text-purple-200">
+                CẢNH 4K #${idx + 1}
+              </span>
+              <input type="text" value="${scene.title}" oninput="updateSceneField(${idx}, 'title', this.value)" class="bg-transparent border-b border-transparent focus:border-purple-400 text-sm sm:text-base font-extrabold text-white outline-none w-56 sm:w-80" />
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="jumpToScene(${idx})" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-xs font-bold text-emerald-300">
+                ▶️ Xem Cảnh Này
+              </button>
+              <button onclick="delete4KScene(${idx})" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 text-xs font-bold text-rose-300">
+                Xóa
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">Bối cảnh Trung Quốc 4K Ultra HD</label>
+              <select onchange="updateSceneField(${idx}, 'bgTheme', this.value)" class="w-full bg-[#090912] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="wuxia_peak" ${scene.bgTheme === 'wuxia_peak' ? 'selected' : ''}>⛰️ Núi Non Kỳ Sơn Kiếm Hiệp 4K</option>
+                <option value="chongqing_urban" ${scene.bgTheme === 'chongqing_urban' ? 'selected' : ''}>🏙️ Đô Thị Trùng Khánh / Thượng Hải 4K</option>
+                <option value="jiangnan_town" ${scene.bgTheme === 'jiangnan_town' ? 'selected' : ''}>🏮 Cổ Trấn Giang Nam & Đèn Lồng 4K</option>
+                <option value="imperial_palace" ${scene.bgTheme === 'imperial_palace' ? 'selected' : ''}>🏯 Hoàng Thành / Lầu Các Cổ Trang 4K</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">Hiệu ứng khí quyển & thời tiết 4K</label>
+              <select onchange="updateSceneField(${idx}, 'weather', this.value)" class="w-full bg-[#090912] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="sakura" ${scene.weather === 'sakura' ? 'selected' : ''}>🌸 Cánh Hoa Anh Đào Bay 4K</option>
+                <option value="energy" ${scene.weather === 'energy' ? 'selected' : ''}>✨ Hạt Năng Lượng Tinh Vân 4K</option>
+                <option value="snow" ${scene.weather === 'snow' ? 'selected' : ''}>❄️ Tuyết Pha Lê Lấp Lánh 4K</option>
+                <option value="rain" ${scene.weather === 'rain' ? 'selected' : ''}>🌧️ Mưa Bạc Điện Ảnh 4K</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">Nhân vật đang phát biểu</label>
+              <select onchange="updateSceneField(${idx}, 'speakerId', this.value)" class="w-full bg-[#090912] border border-purple-500/40 rounded-xl px-3 py-2 text-xs font-bold text-purple-200 outline-none">
+                ${charOptions(scene.speakerId, false)}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#090912]/80 p-3 rounded-xl border border-white/5">
+            <div class="flex flex-col gap-1.5">
+              <span class="text-[11px] font-bold text-cyan-300">Vị trí Trái Sân Khấu 4K</span>
+              <div class="grid grid-cols-2 gap-2">
+                <select onchange="updateSceneField(${idx}, 'leftCharId', this.value)" class="bg-[#141424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                  ${charOptions(scene.leftCharId, true)}
+                </select>
+                <select onchange="updateSceneField(${idx}, 'leftAction', this.value)" class="bg-[#141424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none">
+                  ${actionOptions(scene.leftAction)}
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="text-[11px] font-bold text-pink-300">Vị trí Phải Sân Khấu 4K</span>
+              <div class="grid grid-cols-2 gap-2">
+                <select onchange="updateSceneField(${idx}, 'rightCharId', this.value)" class="bg-[#141424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                  ${charOptions(scene.rightCharId, true)}
+                </select>
+                <select onchange="updateSceneField(${idx}, 'rightAction', this.value)" class="bg-[#141424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none">
+                  ${actionOptions(scene.rightAction)}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 mb-1">Cú máy điện ảnh Trung Hoa (Camera Shot)</label>
+            <input type="text" value="${scene.shotType || 'Cảnh toàn điện ảnh Trung Hoa 4K'}" oninput="updateSceneField(${idx}, 'shotType', this.value)" class="w-full bg-[#090912] border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2 text-xs text-amber-200 outline-none mb-2" />
+            <label class="block text-[11px] font-bold text-slate-400 mb-1">Lời thoại lồng tiếng & Phụ đề 4K</label>
+            <textarea rows="2" oninput="updateSceneField(${idx}, 'dialogue', this.value)" class="w-full bg-[#090912] border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2 text-sm text-white outline-none">${scene.dialogue}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5-STEP AUTO 4K MOVIE PIPELINE (CHINESE WUXIA, URBAN & CINEMA)
+    // =========================================================================
+    async function handleStartAutoMovie() {
+      const promptText = document.getElementById('story-prompt-input').value.trim();
+      if (!promptText) {
+        showToast('⚠️ Vui lòng nhập ý tưởng câu chuyện trước khi tạo phim 4K!', 'error');
+        return;
+      }
+      state.storyPrompt = promptText;
+
+      const btn = document.getElementById('btn-generate-4k-movie');
+      const box = document.getElementById('pipeline-progress-box');
+      const label = document.getElementById('pipeline-step-label');
+      const bar = document.getElementById('pipeline-bar');
+      const pct = document.getElementById('pipeline-percent');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60', 'cursor-not-allowed');
+      box.classList.remove('hidden');
+
+      const updateProgress = (stepText, percent) => {
+        label.textContent = stepText;
+        bar.style.width = percent + '%';
+        pct.textContent = percent + '%';
+      };
+
+      try {
+        // Step 1
+        updateProgress('Bước 1/5: Khóa tạo hình nhân vật 4K Ultra HD...', 20);
+        await sleep(350);
+
+        // Step 2
+        updateProgress('Bước 2/5: OpenAI biên kịch và phân vai...', 40);
+        const generatedScenes = await generateScriptWithGeminiOrFallback(promptText);
+        if (generatedScenes && generatedScenes.length > 0) {
+          state.scenes = generatedScenes;
+        }
+
+        // Step 3
+        updateProgress('Bước 3/5: Gemini thiết kế storyboard và prompt hình ảnh...', 65);
+        await sleep(250);
+
+        // Step 4
+        updateProgress('Bước 4/5: Claude rà soát mạch truyện và tính nhất quán...', 85);
+        renderScenesEditor();
+        renderScenePills();
+        refreshKlingSceneOptions();
+        await sleep(300);
+
+        // Step 5
+        updateProgress('Bước 5/5: Xuất xưởng rạp chiếu phim 4K Ultra HD!', 100);
+        await sleep(250);
+
+        currentSceneIndex = 0;
+        sceneElapsed = 0;
+        lastSpokenSceneId = null;
+        startPlayback();
+        showToast('🎬 Kịch bản và storyboard đã sẵn sàng. Chọn cảnh bên dưới để tạo video Kling thật.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('⚠️ Có lỗi khi tạo kịch bản, đã chuyển sang chế độ 4K tự động.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+        setTimeout(() => box.classList.add('hidden'), 1800);
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function callStudioAI(provider, task, payload) {
+      const response = await fetch('/api/ai', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ provider, task, ...payload })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || `AI ${provider} lỗi HTTP ${response.status}`);
+      return data.text || '';
+    }
+
+    function extractJSONArray(raw) {
+      const text = String(raw || '').replace(/```(?:json)?/gi, '').replace(/```/g, '').trim();
+      const match = text.match(/\[[\s\S]*\]/);
+      if (!match) throw new Error('AI không trả về JSON array hợp lệ.');
+      return JSON.parse(match[0]);
+    }
+
+    async function generateScriptWithGeminiOrFallback(prompt) {
+      const c1 = state.characters[0] || { id: 'char_1', name: 'Kaito' };
+      const c2 = state.characters[1] || c1;
+      const characterBrief = state.characters.map(c => `${c.name} (${c.role || 'nhân vật'}, id=${c.id})`).join('\n');
+      const systemBrief = `Bạn là biên kịch kiêm đạo diễn phim hoạt hình tiên hiệp/kiếm hiệp Trung Hoa. Viết 5-7 phân cảnh có mở đầu, biến cố, cao trào và kết thúc; thoại tiếng Việt tự nhiên, không lặp. Nhân vật:\n${characterBrief}\nÝ tưởng: ${prompt}\nTrả về DUY NHẤT JSON array. Mỗi phần tử có title, shotType, bgTheme (wuxia_peak/chongqing_urban/jiangnan_town/imperial_palace), weather (sakura/energy/snow/rain), speakerId, dialogue, leftCharId, leftAction (idle/talk/walk/attack/dash), rightCharId, rightAction, duration (5-10).`;
+      let generated = null;
+      try {
+        const raw = await callStudioAI('openai', 'screenplay', { prompt: systemBrief });
+        generated = extractJSONArray(raw);
+        showToast('OpenAI đã hoàn thành bản kịch bản.', 'success');
+      } catch (e) { console.warn('OpenAI unavailable:', e); }
+      if (!generated) {
+        try {
+          const raw = await callStudioAI('gemini', 'screenplay', { prompt: systemBrief });
+          generated = extractJSONArray(raw);
+          showToast('Gemini đã hoàn thành bản kịch bản.', 'success');
+        } catch (e) { console.warn('Gemini unavailable:', e); }
+      }
+      if (generated && generated.length) {
+        const scenes = generated.map((item, i) => ({
+          id: 'scene_ai_' + Date.now() + '_' + i,
+          title: item.title || `Phân cảnh ${i + 1}`,
+          shotType: item.shotType || 'Cảnh điện ảnh tiên hiệp',
+          bgPrompt: item.bgPrompt || `${prompt}. ${item.shotType || ''}. Chinese xianxia donghua cinematic, consistent characters, detailed environment, no text.`,
+          bgTheme: ['wuxia_peak','chongqing_urban','jiangnan_town','imperial_palace'].includes(item.bgTheme) ? item.bgTheme : 'wuxia_peak',
+          weather: ['sakura','energy','snow','rain'].includes(item.weather) ? item.weather : 'energy',
+          speakerId: state.characters.some(c => c.id === item.speakerId) ? item.speakerId : c1.id,
+          dialogue: item.dialogue || '',
+          leftCharId: state.characters.some(c => c.id === item.leftCharId) ? item.leftCharId : c1.id,
+          leftAction: ['idle','talk','walk','attack','dash'].includes(item.leftAction) ? item.leftAction : 'idle',
+          rightCharId: state.characters.some(c => c.id === item.rightCharId) ? item.rightCharId : c2.id,
+          rightAction: ['idle','talk','walk','attack','dash'].includes(item.rightAction) ? item.rightAction : 'talk',
+          duration: Math.min(30, Math.max(3, Number(item.duration) || 6))
+        }));
+        // Gemini expands shot-specific visual prompts when configured.
+        try {
+          const brief = scenes.map((x,i)=>({index:i,title:x.title,shotType:x.shotType,dialogue:x.dialogue}));
+          const raw = await callStudioAI('gemini','visual_prompts',{prompt:`Tạo prompt hình ảnh/video riêng cho từng cảnh, giữ thống nhất tạo hình nhân vật. Trả JSON array [{index,bgPrompt}]. Ý tưởng phim: ${prompt}\nCảnh: ${JSON.stringify(brief)}`});
+          const prompts = extractJSONArray(raw);
+          prompts.forEach(p => { if (scenes[p.index] && p.bgPrompt) scenes[p.index].bgPrompt = p.bgPrompt; });
+        } catch (e) { console.info('Gemini storyboard skipped:', e.message); }
+        // Claude checks story continuity without blocking a working script.
+        try {
+          const raw = await callStudioAI('anthropic','continuity_review',{prompt:`Rà soát tính liên tục của kịch bản sau. Chỉ trả JSON array các object {index,dialogue}. Không đổi cốt truyện hoặc ID nhân vật.\n${JSON.stringify(scenes)}`});
+          const notes = extractJSONArray(raw);
+          notes.forEach(n => { if (scenes[n.index] && n.dialogue) scenes[n.index].dialogue = n.dialogue; });
+        } catch (e) { console.info('Claude review skipped:', e.message); }
+        return scenes;
+      }
+
+      // Offline mode remains usable, but clearly labels that no generative AI was called.
+      showToast('Đang dùng chế độ offline: chưa có AI server nào khả dụng.', 'info');
+      const cleanTopic = prompt.length > 75 ? prompt.slice(0, 75) + '...' : prompt;
+      return [
+        { id:'scene_gen_1', title:'Kỳ Sơn Kiếm Khí & Mây Ngàn', shotType:'Toàn cảnh kỳ sơn kiếm hiệp', bgPrompt:`${prompt}, towering Chinese xianxia mountains, sea of clouds, cinematic dawn`, bgTheme:'wuxia_peak', weather:'energy', speakerId:c1.id, dialogue:`Kỳ sơn sừng sững giữa biển mây — ${cleanTopic}. Kiếm tâm đã thông suốt!`, leftCharId:c1.id, leftAction:'walk', rightCharId:c2.id, rightAction:'idle', duration:6 },
+        { id:'scene_gen_2', title:'Biến Cố Giữa Giang Hồ', shotType:'Trung cảnh đối thoại và phát hiện biến cố', bgPrompt:`${prompt}, ancient Chinese pavilion, dramatic cinematic lighting`, bgTheme:'imperial_palace', weather:'rain', speakerId:c2.id, dialogue:`Đường phía trước không còn bình yên. Chúng ta phải tìm ra chân tướng!`, leftCharId:c1.id, leftAction:'idle', rightCharId:c2.id, rightAction:'talk', duration:6 },
+        { id:'scene_gen_3', title:'Đại Chiến Trên Đỉnh Tiên Sơn', shotType:'Đại cảnh giao chiến kiếm khí', bgPrompt:`${prompt}, epic xianxia sword battle, swirling energy, dynamic camera`, bgTheme:'wuxia_peak', weather:'energy', speakerId:c1.id, dialogue:`Một kiếm định càn khôn! Hôm nay ân oán sẽ kết thúc tại đây!`, leftCharId:c1.id, leftAction:'attack', rightCharId:c2.id, rightAction:'dash', duration:7 },
+        { id:'scene_gen_4', title:'Bình Minh Sau Trận Chiến', shotType:'Toàn cảnh kết phim bình minh', bgPrompt:`${prompt}, peaceful Chinese mountain sunrise, cinematic hopeful ending`, bgTheme:'jiangnan_town', weather:'sakura', speakerId:c2.id, dialogue:`Giang hồ vẫn rộng lớn. Chỉ cần còn chính nghĩa, chúng ta sẽ còn gặp lại.`, leftCharId:c1.id, leftAction:'idle', rightCharId:c2.id, rightAction:'talk', duration:6 }
+      ];
+    }
+
+    function refreshKlingSceneOptions() {
+      const select = document.getElementById('kling-scene-select'); if (!select) return;
+      select.innerHTML = state.scenes.map((scene,i)=>`<option value="${i}">${i+1}. ${escapeHTML(scene.title || 'Phân cảnh')}</option>`).join('');
+    }
+    function escapeHTML(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+
+    async function generateSelectedSceneWithKling() {
+      const index = Number(document.getElementById('kling-scene-select').value || 0);
+      const scene = state.scenes[index]; if (!scene) return showToast('Chưa có phân cảnh để gửi Kling.', 'error');
+      const status = document.getElementById('kling-task-status'); const btn = document.getElementById('btn-kling-generate');
+      const prompt = `${scene.bgPrompt || state.storyPrompt}. ${scene.shotType}. Character action: ${scene.leftAction || 'idle'} and ${scene.rightAction || 'talk'}. Dialogue mood: ${scene.dialogue}. Chinese xianxia donghua, cinematic camera movement, consistent costume and character appearance, polished film lighting, no subtitles, no text.`;
+      btn.disabled = true; status.textContent = 'Đang gửi yêu cầu tới Kling AI…';
+      try {
+        const created = await fetch('/api/kling', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'create', prompt, duration:Number(document.getElementById('kling-duration').value), resolution:document.getElementById('kling-resolution').value, aspect_ratio:state.aspectRatio}) });
+        const cdata = await created.json(); if (!created.ok) throw new Error(cdata.error || 'Không tạo được tác vụ Kling');
+        const taskId = cdata.taskId; status.textContent = `Đã tạo tác vụ ${taskId}. Đang chờ Kling kết xuất…`;
+        let completed = false;
+        for (let attempt=0; attempt<90; attempt++) {
+          await sleep(5000);
+          const qr = await fetch(`/api/kling?action=query&taskId=${encodeURIComponent(taskId)}`);
+          const qd = await qr.json(); if (!qr.ok) throw new Error(qd.error || 'Không truy vấn được tác vụ Kling');
+          const task = qd.task || {}; status.textContent = `Kling: ${task.status || 'processing'}${task.message ? ' — '+task.message : ''}`;
+          if (task.status === 'succeeded') {
+            const url = task.outputs?.find(x=>x.type==='video')?.url || task.outputs?.[0]?.url;
+            if (url) { const video=document.getElementById('kling-result-video'); video.src=url; video.classList.remove('hidden'); const link=document.getElementById('kling-result-link'); link.href=url; link.classList.remove('hidden'); status.textContent='Hoàn tất! Video Kling đã sẵn sàng.'; }
+            completed=true; break;
+          }
+          if (task.status === 'failed') throw new Error(task.message || 'Kling báo tác vụ thất bại');
+        }
+        if (!completed) status.textContent = `Kling vẫn đang xử lý. Mã tác vụ: ${taskId}. Bạn có thể kiểm tra lại sau.`;
+        refreshProviderHealth();
+      } catch (e) { status.textContent = e.message; showToast('Kling: '+e.message,'error'); }
+      finally { btn.disabled=false; }
+    }
+
+    function downloadTextFile(name, content, type='text/plain;charset=utf-8') {
+      const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
+    function exportProjectJSON() { downloadTextFile('QUANG_AI_STUDIO_v7_project.json', JSON.stringify(state,null,2),'application/json'); }
+    function exportScreenplayTXT() {
+      const lines=[`QUANG AI STUDIO v7 — ${state.storyPrompt}`,''];
+      state.scenes.forEach((x,i)=>{ const speaker=state.characters.find(c=>c.id===x.speakerId)?.name || 'Người dẫn chuyện'; lines.push(`CẢNH ${i+1}: ${x.title}`,`CỠ CẢNH: ${x.shotType}`,`BỐI CẢNH: ${x.bgPrompt}`,`${speaker}: ${x.dialogue || ''}`,''); });
+      downloadTextFile('QUANG_AI_STUDIO_screenplay.txt',lines.join('\n'));
+    }
+    function exportStoryboardCSV() {
+      const rows=[['STT','Tên cảnh','Cỡ cảnh','Prompt hình ảnh','Nhân vật nói','Lời thoại','Thời lượng'],...state.scenes.map((x,i)=>[i+1,x.title,x.shotType,x.bgPrompt,state.characters.find(c=>c.id===x.speakerId)?.name||'',x.dialogue,x.duration])];
+      const csv='\\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'); downloadTextFile('QUANG_AI_STUDIO_storyboard.csv',csv,'text/csv;charset=utf-8');
+    }
+
+    // =========================================================================
+    // AUDIO ENGINE (WEB AUDIO BGM + VIETNAMESE TTS VOICE)
+    // =========================================================================
+    function initAudioEngine() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function startAmbientBGM() {
+      if (!audioEnabled) return;
+      initAudioEngine();
+      if (!audioCtx || bgmInterval) return;
+
+      const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+      let step = 0;
+
+      bgmInterval = setInterval(() => {
+        if (!isPlaying || !audioEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.15);
+        step++;
+      }, 650);
+    }
+
+    function stopAmbientBGM() {
+      if (bgmInterval) {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+      }
+    }
+
+    function speakCurrentSceneDialogue() {
+      if (!audioEnabled || !('speechSynthesis' in window)) return;
+      const scene = state.scenes[currentSceneIndex];
+      if (!scene || lastSpokenSceneId === scene.id) return;
+      lastSpokenSceneId = scene.id;
+
+      window.speechSynthesis.cancel();
+      const speaker = state.characters.find(c => c.id === scene.speakerId) || state.characters[0];
+      const utter = new SpeechSynthesisUtterance(scene.dialogue);
+      utter.lang = 'vi-VN';
+      utter.pitch = speaker?.voicePitch || 1.0;
+      utter.rate = speaker?.voiceRate || 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('btn-toggle-audio');
+      if (audioEnabled) {
+        btn.textContent = '🔊 Âm thanh & Giọng đọc: BẬT';
+        if (isPlaying) {
+          startAmbientBGM();
+          lastSpokenSceneId = null;
+          speakCurrentSceneDialogue();
+        }
+      } else {
+        btn.textContent = '🔇 Âm thanh & Giọng đọc: TẮT';
+        stopAmbientBGM();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    // =========================================================================
+    // PLAYBACK CONTROLS
+    // =========================================================================
+    function togglePlayback() {
+      if (isPlaying) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      lastTimestamp = performance.now();
+      document.getElementById('btn-play-pause').textContent = '⏸️ Tạm Dừng';
+      document.getElementById('btn-play-pause').className = 'px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-extrabold text-white shadow transition';
+      startAmbientBGM();
+      speakCurrentSceneDialogue();
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      document.getElementById('btn-play-pause').textContent = '▶️ Phát Phim 4K';
+      document.getElementById('btn-play-pause').className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white shadow transition';
+      stopAmbientBGM();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function restartMovie() {
+      currentSceneIndex = 0;
+      sceneElapsed = 0;
+      lastSpokenSceneId = null;
+      renderScenePills();
+      startPlayback();
+    }
+
+    // =========================================================================
+    // 4K SNAPSHOT & 4K VIDEO EXPORT (.WEBM)
+    // =========================================================================
+    function capture4KFrame() {
+      const link = document.createElement('a');
+      link.download = `QUANG_AI_STUDIO_4K_${canvas.width}x${canvas.height}_${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png', 1.0);
+      link.click();
+      showToast(`📸 Đã xuất ảnh tĩnh 4K Ultra HD (${canvas.width}×${canvas.height})!`, 'success');
+    }
+
+    function export4KVideo() {
+      if (!canvas.captureStream) {
+        showToast('⚠️ Trình duyệt không hỗ trợ ghi hình luồng 4K.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btn-export-4k-video');
+      const recBadge = document.getElementById('hud-recording-badge');
+
+      showToast('🎬 Bắt đầu ghi hình xuất xưởng Video 4K Ultra HD (3840×2160)...', 'info');
+      recBadge.classList.remove('hidden');
+      btn.disabled = true;
+      btn.textContent = '⏺️ Đang Kết Xuất 4K...';
+
+      currentSceneIndex = 0;
+      sceneElapsed = 0;
+      lastSpokenSceneId = null;
+      renderScenePills();
+      startPlayback();
+
+      const totalDurationMs = state.scenes.reduce((acc, s) => acc + (s.duration || 5.5) * 1000, 0);
+      const stream = canvas.captureStream(30);
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+
+      const recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: 20000000 // 20 Mbps High-Bitrate 4K
+      });
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `QUANG_AI_STUDIO_4K_UHD_${canvas.width}x${canvas.height}.webm`;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        recBadge.classList.add('hidden');
+        btn.disabled = false;
+        btn.textContent = '🎬 Xuất Video 4K (.webm)';
+        pausePlayback();
+        showToast('✅ Đã xuất file Video 4K Ultra HD (.webm) thành công!', 'success');
+      };
+
+      recorder.start();
+      setTimeout(() => {
+        if (recorder.state !== 'inactive') {
+          recorder.stop();
+        }
+      }, totalDurationMs + 300);
+    }
+
+    // =========================================================================
+    // 4K ULTRA HD RENDERING ENGINE (3840x2160 / 2160x3840)
+    // =========================================================================
+    function initParticles() {
+      particles = [];
+      const count = 95;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: 6 + Math.random() * 14,
+          speedX: -1.5 + Math.random() * 3,
+          speedY: 2 + Math.random() * 5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function renderLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      const scene = state.scenes[currentSceneIndex] || state.scenes[0];
+      if (isPlaying && scene) {
+        sceneElapsed += dt;
+        if (sceneElapsed >= (scene.duration || 5.5)) {
+          sceneElapsed = 0;
+          currentSceneIndex = (currentSceneIndex + 1) % state.scenes.length;
+          lastSpokenSceneId = null;
+          renderScenePills();
+          speakCurrentSceneDialogue();
+        }
+      }
+
+      draw4KFrame(timestamp / 1000, scene);
+      requestAnimationFrame(renderLoop);
+    }
+
+    function draw4KFrame(timeSec, scene) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const isVertical = H > W;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. 4K Ultra HD Scenic Backdrop with Subtle Camera Ken Burns Zoom
+      const zoom = 1 + Math.sin(timeSec * 0.4) * 0.025;
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-W / 2, -H / 2);
+      draw4KBackground(W, H, timeSec, scene.bgTheme, scene.shotType);
+      ctx.restore();
+
+      // 2. 4K Stage Floor & Volumetric Rim Light
+      draw4KStageFloor(W, H, timeSec, scene.bgTheme);
+
+      // 3. 4K Articulated Characters (Left & Right Stage)
+      const leftChar = state.characters.find(c => c.id === scene.leftCharId);
+      const rightChar = state.characters.find(c => c.id === scene.rightCharId);
+
+      const leftX = isVertical ? W * 0.30 : W * 0.32;
+      const rightX = isVertical ? W * 0.70 : W * 0.68;
+      const floorY = isVertical ? H * 0.76 : H * 0.80;
+
+      if (leftChar) {
+        draw4KCharacter(leftChar, leftX, floorY, 1, scene.leftAction, scene.speakerId === leftChar.id, timeSec, isVertical);
+      }
+      if (rightChar) {
+        draw4KCharacter(rightChar, rightX, floorY, -1, scene.rightAction, scene.speakerId === rightChar.id, timeSec, isVertical);
+      }
+
+      // 4. 4K Weather & Atmospheric Particles
+      draw4KParticles(W, H, timeSec, scene.weather);
+
+      // 5. Cinema Letterbox & 4K Subtitles Overlay
+      draw4KCinemaSubtitles(W, H, scene, isVertical);
+
+      // Update HUD
+      document.getElementById('hud-scene-indicator').textContent = `Cảnh ${currentSceneIndex + 1} / ${state.scenes.length} • 4K UHD`;
+    }
+
+    function draw4KBackground(W, H, t, theme, shotType = '') {
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      if (theme === 'chongqing_urban') {
+        grad.addColorStop(0, '#040a1a');
+        grad.addColorStop(0.52, '#0c2444');
+        grad.addColorStop(1, '#1d1135');
+      } else if (theme === 'jiangnan_town') {
+        grad.addColorStop(0, '#160d29');
+        grad.addColorStop(0.52, '#4a192c');
+        grad.addColorStop(1, '#7c2d12');
+      } else if (theme === 'imperial_palace') {
+        grad.addColorStop(0, '#120b24');
+        grad.addColorStop(0.5, '#581c2c');
+        grad.addColorStop(1, '#b45309');
+      } else {
+        // wuxia_peak default: mist & karst mountains
+        grad.addColorStop(0, '#091426');
+        grad.addColorStop(0.52, '#1b365d');
+        grad.addColorStop(1, '#64748b');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Celestial Moon / Sun Halo in 4K
+      const orbX = theme === 'chongqing_urban' ? W * 0.72 : W * 0.52;
+      const orbY = H * 0.25;
+      const orbRadius = Math.min(W, H) * 0.14;
+      const halo = ctx.createRadialGradient(orbX, orbY, orbRadius * 0.1, orbX, orbY, orbRadius * 2.2);
+      halo.addColorStop(0, theme === 'jiangnan_town' || theme === 'imperial_palace' ? 'rgba(254, 215, 170, 0.92)' : 'rgba(240, 249, 255, 0.92)');
+      halo.addColorStop(0.4, theme === 'chongqing_urban' ? 'rgba(56, 189, 248, 0.35)' : 'rgba(226, 232, 240, 0.32)');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(orbX, orbY, orbRadius * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp 4K Stars / Distant Sky Glow
+      ctx.fillStyle = '#ffffff';
+      for (let i = 0; i < 60; i++) {
+        const sx = ((i * 7919) % W);
+        const sy = ((i * 3571) % (H * 0.55));
+        const twinkle = 2 + Math.sin(t * 2.8 + i) * 2.2;
+        ctx.globalAlpha = 0.35 + Math.sin(t * 2 + i) * 0.35;
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(1.5, twinkle), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (theme === 'chongqing_urban') {
+        // Chinese Metropolis Skyline (Chongqing / Shanghai towers & glowing windows)
+        const towerCount = 16;
+        const towerW = W / towerCount;
+        for (let i = 0; i < towerCount; i++) {
+          const hFactor = 0.24 + ((Math.sin(i * 1.9 + 0.6) + 1) * 0.5) * 0.34;
+          const th = H * hFactor;
+          const tx = i * towerW;
+          const ty = H * 0.76 - th;
+
+          ctx.fillStyle = i % 2 === 0 ? '#091124' : '#111b33';
+          ctx.fillRect(tx + 8, ty, towerW - 16, th + 20);
+
+          // Luminous urban windows & neon trim
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(56, 189, 248, 0.55)' : 'rgba(251, 191, 36, 0.5)';
+          for (let wy = ty + 35; wy < H * 0.72; wy += 52) {
+            for (let wx = tx + 24; wx < tx + towerW - 32; wx += 36) {
+              if (((Math.floor(wx + wy) + i) % 3) !== 0) {
+                ctx.fillRect(wx, wy, 16, 22);
+              }
+            }
+          }
+        }
+      } else if (theme === 'jiangnan_town' || theme === 'imperial_palace') {
+        // Traditional Chinese Curved Roofs & Hanging Lanterns
+        ctx.fillStyle = '#140c1c';
+        for (let i = 0; i < 6; i++) {
+          const rx = W * (0.08 + i * 0.16);
+          const ry = H * (0.56 + (i % 2) * 0.05);
+          ctx.beginPath();
+          ctx.moveTo(rx - 220, ry);
+          ctx.quadraticCurveTo(rx, ry - 95, rx + 220, ry);
+          ctx.lineTo(rx + 180, ry + 110);
+          ctx.lineTo(rx - 180, ry + 110);
+          ctx.closePath();
+          ctx.fill();
+
+          // Glowing Red Lanterns
+          const lx = rx + 150;
+          const ly = ry + 65 + Math.sin(t * 2.5 + i) * 10;
+          const lGlow = ctx.createRadialGradient(lx, ly, 4, lx, ly, 65);
+          lGlow.addColorStop(0, '#fca5a5');
+          lGlow.addColorStop(0.4, '#ef4444');
+          lGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          ctx.fillStyle = lGlow;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Chinese Wuxia Karst Mountain Peaks (Zhangjiajie / Guilin style) & Sea of Clouds
+        const peakOffsets = [0.06, 0.22, 0.38, 0.56, 0.74, 0.90];
+        peakOffsets.forEach((pxRatio, idx) => {
+          const px = W * pxRatio + Math.sin(t * 0.25 + idx) * 18;
+          const topY = H * (0.24 + (idx % 3) * 0.08);
+          const baseW = W * (0.11 + (idx % 2) * 0.04);
+
+          ctx.fillStyle = idx % 2 === 0 ? 'rgba(15, 23, 42, 0.88)' : 'rgba(30, 41, 59, 0.78)';
+          ctx.beginPath();
+          ctx.moveTo(px - baseW, H * 0.78);
+          ctx.lineTo(px - baseW * 0.22, topY);
+          ctx.lineTo(px + baseW * 0.22, topY);
+          ctx.lineTo(px + baseW, H * 0.78);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Drifting Wuxia Cloud Sea Band
+        const cloudGrad = ctx.createLinearGradient(0, H * 0.56, 0, H * 0.78);
+        cloudGrad.addColorStop(0, 'rgba(226, 232, 240, 0.05)');
+        cloudGrad.addColorStop(0.5, 'rgba(241, 245, 249, 0.28)');
+        cloudGrad.addColorStop(1, 'rgba(15, 23, 42, 0.75)');
+        ctx.fillStyle = cloudGrad;
+        ctx.fillRect(0, H * 0.56, W, H * 0.22);
+      }
+
+      // Subtle Chinese Cinema Shot Indicator in Top-Left
+      if (shotType) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+        ctx.font = '700 32px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`🎥 ${shotType}`, 70, 68);
+      }
+    }
+
+    function draw4KStageFloor(W, H, t, theme) {
+      const floorTop = H * 0.75;
+      const floorGrad = ctx.createLinearGradient(0, floorTop, 0, H);
+      floorGrad.addColorStop(0, 'rgba(24, 18, 48, 0.92)');
+      floorGrad.addColorStop(1, '#05040a');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, floorTop, W, H - floorTop);
+
+      // Glowing 4K Energy Horizon Line
+      ctx.strokeStyle = theme === 'cybercity' ? '#22d3ee' : '#c084fc';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(0, floorTop);
+      ctx.lineTo(W, floorTop);
+      ctx.stroke();
+    }
+
+    function draw4KCharacter(char, baseX, baseY, facing, action, isSpeaking, t, isVertical) {
+      const scale = isVertical ? 1.15 : 1.0;
+      let offsetX = 0;
+      let offsetY = Math.sin(t * 3.2) * 14;
+      let tilt = 0;
+
+      if (action === 'walk') {
+        offsetX = Math.sin(t * 2.5) * 45 * facing;
+        offsetY = Math.abs(Math.sin(t * 5)) * -24;
+      } else if (action === 'attack') {
+        offsetX = Math.sin(t * 6) * 75 * facing;
+        tilt = 0.14 * facing;
+      } else if (action === 'dash') {
+        offsetX = Math.cos(t * 5) * 95 * facing;
+        tilt = 0.22 * facing;
+      } else if (action === 'talk' || isSpeaking) {
+        offsetY = Math.sin(t * 7) * 18;
+      }
+
+      const cx = baseX + offsetX;
+      const cy = baseY + offsetY;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Ground Contact Shadow & 4K Aura Ring
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(0, -offsetY + 12, 180 * scale, 36 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (isSpeaking || action === 'attack') {
+        const aura = ctx.createRadialGradient(0, -320 * scale, 30, 0, -320 * scale, 360 * scale);
+        aura.addColorStop(0, char.accentColor + '66');
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, -320 * scale, 360 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.rotate(tilt);
+
+      // If custom uploaded 4K character image exists, draw it crisp at 4K
+      const customImg = loadedCharacterImages[char.id];
+      if (customImg) {
+        const imgH = 740 * scale;
+        const aspect = customImg.width / customImg.height;
+        const imgW = imgH * aspect;
+        ctx.save();
+        ctx.scale(facing, 1);
+        ctx.shadowColor = char.accentColor;
+        ctx.shadowBlur = isSpeaking ? 45 : 18;
+        ctx.drawImage(customImg, -imgW / 2, -imgH, imgW, imgH);
+        ctx.restore();
+      } else {
+        // High-Detail 4K Vector Articulated Anime Character
+        ctx.scale(facing * scale, scale);
+
+        // Cape / Aura Flow
+        ctx.fillStyle = char.accentColor + 'cc';
+        ctx.beginPath();
+        ctx.moveTo(-40, -490);
+        ctx.quadraticCurveTo(-180 - Math.sin(t * 5) * 35, -260, -140, -70);
+        ctx.lineTo(60, -90);
+        ctx.closePath();
+        ctx.fill();
+
+        // Legs
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 38;
+        ctx.lineCap = 'round';
+        const legSwing = (action === 'walk' || action === 'dash') ? Math.sin(t * 7) * 45 : 0;
+        ctx.beginPath();
+        ctx.moveTo(-35, -240);
+        ctx.lineTo(-45 - legSwing, -15);
+        ctx.moveTo(35, -240);
+        ctx.lineTo(45 + legSwing, -15);
+        ctx.stroke();
+
+        // Torso / Outfit
+        ctx.fillStyle = char.outfitColor;
+        ctx.beginPath();
+        ctx.roundRect(-75, -500, 150, 275, 42);
+        ctx.fill();
+        ctx.strokeStyle = char.accentColor;
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        // Chest Emblem
+        ctx.fillStyle = char.accentColor;
+        ctx.beginPath();
+        ctx.moveTo(0, -445);
+        ctx.lineTo(28, -405);
+        ctx.lineTo(0, -365);
+        ctx.lineTo(-28, -405);
+        ctx.closePath();
+        ctx.fill();
+
+        // Arms & Energy Weapon
+        const armAngle = action === 'attack' ? -0.9 + Math.sin(t * 10) * 0.3 : (isSpeaking ? -0.35 + Math.sin(t * 6) * 0.15 : 0.15);
+        ctx.save();
+        ctx.translate(65, -465);
+        ctx.rotate(armAngle);
+        ctx.strokeStyle = char.skinColor;
+        ctx.lineWidth = 30;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(115, 85);
+        ctx.stroke();
+
+        if (action === 'attack' || action === 'dash') {
+          // 4K Energy Blade
+          ctx.strokeStyle = char.accentColor;
+          ctx.lineWidth = 18;
+          ctx.shadowColor = char.accentColor;
+          ctx.shadowBlur = 35;
+          ctx.beginPath();
+          ctx.moveTo(115, 85);
+          ctx.lineTo(340, -60);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+        ctx.restore();
+
+        // Head
+        ctx.fillStyle = char.skinColor;
+        ctx.beginPath();
+        ctx.arc(0, -585, 88, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Anime Eyes
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath();
+        ctx.ellipse(32, -585, 13, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(36, -592, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mouth (Animated when speaking)
+        if (isSpeaking && isPlaying) {
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.ellipse(34, -542, 14, 6 + Math.abs(Math.sin(t * 18)) * 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Stylized 4K Hair
+        ctx.fillStyle = char.hairColor;
+        ctx.beginPath();
+        ctx.arc(-8, -605, 96, Math.PI * 0.85, Math.PI * 2.15);
+        ctx.lineTo(95, -555);
+        ctx.lineTo(45, -585);
+        ctx.lineTo(10, -545);
+        ctx.lineTo(-35, -580);
+        ctx.lineTo(-98, -520);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+      // Floating Speaker Name Tag above character
+      if (isSpeaking) {
+        ctx.save();
+        const tagY = cy - (isVertical ? 840 : 740);
+        ctx.font = '800 44px "Be Vietnam Pro", sans-serif';
+        const textW = ctx.measureText(char.name).width;
+        ctx.fillStyle = 'rgba(15, 12, 32, 0.88)';
+        ctx.strokeStyle = char.accentColor;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(cx - textW / 2 - 36, tagY - 46, textW + 72, 68, 34);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(char.name, cx, tagY);
+        ctx.restore();
+      }
+    }
+
+    function draw4KParticles(W, H, t, weather) {
+      particles.forEach((p, idx) => {
+        p.x += p.speedX + Math.sin(t + p.phase) * 1.2;
+        p.y += p.speedY * (weather === 'rain' ? 3.5 : 1.0);
+        if (p.y > H) { p.y = -20; p.x = Math.random() * W; }
+        if (p.x > W) p.x = 0;
+        if (p.x < 0) p.x = W;
+
+        ctx.save();
+        if (weather === 'sakura') {
+          ctx.fillStyle = 'rgba(244, 114, 182, 0.85)';
+          ctx.translate(p.x, p.y);
+          ctx.rotate(t + idx);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 1.2, p.size * 0.65, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (weather === 'energy') {
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+          ctx.shadowColor = '#facc15';
+          ctx.shadowBlur = 20;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (weather === 'rain') {
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.55)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - 12, p.y + 55);
+          ctx.stroke();
+        } else {
+          // snow
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+    }
+
+    function draw4KCinemaSubtitles(W, H, scene, isVertical) {
+      // Top & Bottom Cinema Letterbox Bars
+      const barH = isVertical ? 140 : 110;
+      ctx.fillStyle = 'rgba(4, 4, 10, 0.92)';
+      ctx.fillRect(0, 0, W, barH);
+      ctx.fillRect(0, H - barH, W, barH);
+
+      // Subtle 4K Watermark inside letterbox
+      ctx.fillStyle = 'rgba(216, 180, 254, 0.65)';
+      ctx.font = '800 34px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('QUANG AI STUDIO • 4K ULTRA HD', W - 70, 68);
+
+      // Dialogue Box
+      const speaker = state.characters.find(c => c.id === scene.speakerId) || state.characters[0];
+      const boxW = W * 0.86;
+      const boxH = isVertical ? 340 : 250;
+      const boxX = (W - boxW) / 2;
+      const boxY = H - barH - boxH - 35;
+
+      ctx.fillStyle = 'rgba(10, 10, 22, 0.86)';
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.65)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, boxH, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      // Speaker Name Pill
+      ctx.fillStyle = speaker?.accentColor || '#f472b6';
+      ctx.font = '900 48px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${speaker?.name || 'Nhân vật'}:`, boxX + 55, boxY + 75);
+
+      // Wrapped 4K Dialogue Text
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '600 46px "Be Vietnam Pro", sans-serif';
+      wrap4KText(ctx, scene.dialogue, boxX + 55, boxY + 145, boxW - 110, 62);
+    }
+
+    function wrap4KText(context, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = context.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          context.fillText(line.trim(), x, currentY);
+          line = words[n] + ' ';
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      context.fillText(line.trim(), x, currentY);
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
