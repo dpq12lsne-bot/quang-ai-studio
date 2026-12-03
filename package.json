@@ -1,0 +1,7 @@
+{
+  "name": "quang-ai-studio",
+  "version": "0.6.0",
+  "private": true,
+  "description": "QUANG AI STUDIO — multi-provider AI film pre-production workspace",
+  "engines": { "node": ">=18" }
+}

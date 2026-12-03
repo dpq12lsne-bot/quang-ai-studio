@@ -1,102 +1,70 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090713">
-<title>QUANG AI STUDIO — AI Film Maker</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090713">
+<meta name="description" content="QUANG AI STUDIO — không gian tiền kỳ làm phim với nhiều mô hình AI.">
+<title>QUANG AI STUDIO vF — Multi-AI Film Studio</title>
 <style>
-:root{--bg:#090713;--panel:#171329;--line:#342b50;--text:#f7f3ff;--muted:#b7aecb;--a:#a879ff;--b:#e05bff;--good:#70e0ad}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 15%,#30205a 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0c0918ed;border-bottom:1px solid var(--line);padding:14px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:900;font-size:clamp(18px,4vw,25px);letter-spacing:.5px}.logo span{color:var(--a)}.badge{font-size:11px;color:#d8baff;border:1px solid #7851ad;border-radius:30px;padding:3px 9px;margin-left:7px}
-main{max-width:1100px;margin:auto;padding:34px 18px 70px}.hero{padding:24px 0 26px}.eyebrow{letter-spacing:5px;color:#c59dff;font-weight:800;font-size:12px}.hero h1{font-size:clamp(36px,7vw,66px);line-height:1.06;margin:15px 0}.gradient{background:linear-gradient(90deg,#fff,#c58aff,#f08bff);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:18px;max-width:750px}
-.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}.card{background:#171329eF;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005}.card h2{margin:0 0 17px;font-size:23px}label{display:block;font-weight:700;margin:16px 0 7px}textarea,select,input{width:100%;background:#0d0a19;color:var(--text);border:1px solid #493b68;border-radius:13px;padding:14px;font:inherit;outline:none}textarea{min-height:145px;resize:vertical}select{appearance:auto}textarea:focus,select:focus,input:focus{border-color:var(--a);box-shadow:0 0 0 3px #a879ff22}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:13px;padding:13px 17px;font-weight:800;font-size:15px;cursor:pointer;color:white;background:linear-gradient(110deg,#8054e8,#d44ee7)}.btn.secondary{background:#28213d;border:1px solid #51436f}.btn:disabled{opacity:.5;cursor:wait}.full{width:100%;margin-top:18px}.hint{font-size:13px;color:var(--muted);margin-top:8px}
-.mode{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:8px 12px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:13px}.pill.active{color:#eadcff;border-color:#9c70ee;background:#9c70ee20}
-.progress{height:8px;background:#0c0916;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8a5cf6,#e05bff);transition:width .35s}
-.stage{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #302743;color:var(--muted)}.stage:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;background:#514666}.stage.done{color:var(--good)}.stage.done .dot{background:var(--good)}
-.output{margin-top:20px;display:none}.output h3{margin:0 0 10px}.scene{padding:14px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#100d1d}.scene strong{color:#d6b7ff}.scene p{margin:7px 0;color:#ded7eb}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.notice{padding:12px 14px;border:1px solid #715a9a;border-radius:13px;background:#251a3b;color:#e4d5ff;font-size:13px;margin-top:15px}
-footer{text-align:center;color:#827993;font-size:12px;margin-top:28px}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}.card{padding:18px}header{padding:12px 16px}}
+:root{--bg:#090713;--panel:#171329;--line:#342b50;--text:#f7f3ff;--muted:#b7aecb;--a:#a879ff;--b:#e05bff;--good:#70e0ad;--warn:#ffc878;--bad:#ff8e9c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 8%,#30205a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}header{position:sticky;top:0;z-index:5;background:#0c0918ed;border-bottom:1px solid var(--line);padding:13px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(14px)}.logo{font-weight:900;font-size:clamp(18px,4vw,24px);letter-spacing:.5px}.logo span{color:var(--a)}.badge{font-size:11px;color:#d8baff;border:1px solid #7851ad;border-radius:30px;padding:3px 9px;margin-left:7px}main{max-width:1180px;margin:auto;padding:28px 18px 70px}.hero{padding:24px 0 27px}.eyebrow{letter-spacing:4px;color:#c59dff;font-weight:800;font-size:11px}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.06;margin:13px 0}.gradient{background:linear-gradient(90deg,#fff,#c58aff,#f08bff);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:780px}.layout{display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:start}.card{background:#171329ef;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:0 18px 55px #0005}.card h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:750;margin:14px 0 6px}textarea,select,input{width:100%;background:#0d0a19;color:var(--text);border:1px solid #493b68;border-radius:12px;padding:12px;font:inherit;outline:none}textarea{min-height:120px;resize:vertical}select:focus,textarea:focus,input:focus{border-color:var(--a);box-shadow:0 0 0 3px #a879ff22}.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;font-size:14px;cursor:pointer;color:white;background:linear-gradient(110deg,#8054e8,#d44ee7)}.btn.secondary{background:#28213d;border:1px solid #51436f}.btn.ghost{background:transparent;border:1px solid #655182;color:#e8d9ff}.btn:disabled{opacity:.5;cursor:wait}.full{width:100%;margin-top:15px}.hint{font-size:12px;color:var(--muted);margin-top:7px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:13px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#100d1d;color:var(--muted);margin-top:12px}.status.good{border-color:#367d62;color:#a8f0ce}.status.warn{border-color:#8d6938;color:#ffdfa9}.status.bad{border-color:#884454;color:#ffc1c9}.provider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.provider{padding:10px;border:1px solid var(--line);border-radius:12px;background:#100d1d;font-size:12px}.provider b{display:block;font-size:13px}.lamp{display:inline-block;width:7px;height:7px;border-radius:50%;background:#675d78;margin-right:5px}.lamp.on{background:var(--good);box-shadow:0 0 9px #70e0ad}.progress{height:7px;background:#0c0916;border-radius:20px;overflow:hidden;margin:10px 0 15px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8a5cf6,#e05bff);transition:width .3s}.stage{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #302743;color:var(--muted);font-size:13px}.stage:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:#514666;flex:none}.stage.done{color:var(--good)}.stage.done .dot{background:var(--good)}.stage.active{color:#eadcff}.stage.active .dot{background:var(--a);box-shadow:0 0 10px var(--a)}.notice{padding:12px 13px;border:1px solid #715a9a;border-radius:12px;background:#251a3b;color:#e4d5ff;font-size:12px;margin-top:14px}.output{margin-top:18px}.result-block{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:13px;background:#100d1d}.result-block h3{font-size:15px;margin:0 0 7px;color:#d6b7ff}.result-block pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 system-ui;color:#e4ddec;margin:0}.result-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:11px;color:#cdb5ff;border:1px solid #5d477d;border-radius:30px;padding:2px 8px}.hidden{display:none}footer{text-align:center;color:#827993;font-size:12px;margin-top:28px}.small{font-size:11px;color:#9389a6}@media(max-width:820px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}.provider-grid{grid-template-columns:1fr}.card{padding:17px}header{padding:11px 15px}}
 </style>
 </head>
 <body>
-<header><div class="logo">✦ QUANG <span>AI STUDIO</span><span class="badge">BETA</span></div><button class="btn secondary" onclick="document.querySelector('#idea').focus()">Tạo phim</button></header>
+<header><div class="logo">✦ QUANG <span>AI STUDIO</span><span class="badge">vF · MULTI-AI</span></div><button class="btn secondary" onclick="document.querySelector('#idea').focus()">Tạo phim</button></header>
 <main>
-<section class="hero"><div class="eyebrow">AI FILMMAKING WORKSPACE</div><h1>Biến ý tưởng thành<br><span class="gradient">thước phim.</span></h1><p>Một nơi để phát triển câu chuyện, chia cảnh, chuẩn bị lời thoại và xuất bản kế hoạch sản xuất phim. Chọn chế độ tự động hoặc kiểm soát từng cảnh.</p></section>
+<section class="hero"><div class="eyebrow">MULTI-MODEL FILM PRE-PRODUCTION</div><h1>Một ý tưởng.<br><span class="gradient">Nhiều bộ não AI.</span></h1><p>Phối hợp nhiều nhà cung cấp AI cho từng công đoạn: viết kịch bản, đạo diễn phân cảnh và thiết kế prompt hình ảnh/video. Khóa API được giữ ở máy chủ, không đặt trong trình duyệt.</p></section>
 <div class="layout">
 <section class="card">
-<h2>🎬 Tạo dự án phim mới</h2>
-<label for="idea">Ý tưởng hoặc nội dung phim</label>
-<textarea id="idea" placeholder="Ví dụ: Một chàng trai phát hiện chiếc điện thoại có thể nhận tin nhắn từ tương lai..."></textarea>
-<div class="row">
-<div><label for="genre">Thể loại</label><select id="genre"><option>Phiêu lưu</option><option>Hành động</option><option>Tình cảm</option><option>Kinh dị</option><option>Khoa học viễn tưởng</option><option>Hài hước</option><option>Hoạt hình</option><option>Tài liệu</option></select></div>
-<div><label for="length">Thời lượng dự kiến</label><select id="length"><option value="30">30 giây</option><option value="60" selected>1 phút</option><option value="180">3 phút</option><option value="300">5 phút</option></select></div>
-</div>
-<label>Chế độ sản xuất</label><div class="mode"><span class="pill active">⚡ Tự động</span><span class="pill">🎞️ Từng cảnh</span></div>
-<div class="row">
-<div><label for="look">Phong cách hình ảnh</label><select id="look"><option>Điện ảnh chân thực</option><option>Hoạt hình 3D</option><option>Anime</option><option>Hoạt hình 2D</option><option>Tài liệu</option></select></div>
-<div><label for="voice">Giọng đọc</label><select id="voice"><option>Tiếng Việt — tự chọn</option><option>Giọng nữ</option><option>Giọng nam</option><option>Không cần lời đọc</option></select></div>
-</div>
-<button class="btn full" id="make" onclick="makeFilm()">✦ Tạo kịch bản & phân cảnh</button>
-<div class="hint">Bản chạy miễn phí: tạo kịch bản mẫu ngay trên trình duyệt, không cần tài khoản hay API key.</div>
+<h2>🎬 Thiết lập dự án phim</h2>
+<label for="projectName">Tên dự án</label><input id="projectName" maxlength="80" placeholder="Ví dụ: Hành trình đến ngày mai">
+<div class="actions"><button class="btn secondary" type="button" onclick="saveProject()">💾 Lưu</button><button class="btn secondary" type="button" onclick="exportProject()">⇩ Xuất JSON</button><button class="btn secondary" type="button" onclick="$('importProject').click()">⇧ Nhập JSON</button><input id="importProject" type="file" accept="application/json,.json" hidden onchange="importProject(event)"></div>
+<div class="hint" id="saveStatus" aria-live="polite">Lưu trên trình duyệt hiện tại.</div>
+<label for="idea">Ý tưởng hoặc nội dung phim *</label><textarea id="idea" maxlength="12000" placeholder="Mô tả câu chuyện, nhân vật, bối cảnh hoặc thông điệp bạn muốn truyền tải..."></textarea>
+<div class="row"><div><label for="genre">Thể loại</label><select id="genre"><option>Phiêu lưu</option><option>Hành động</option><option>Tình cảm</option><option>Kinh dị</option><option>Khoa học viễn tưởng</option><option>Hài hước</option><option>Hoạt hình</option><option>Tài liệu</option></select></div><div><label for="length">Thời lượng</label><select id="length"><option value="30">30 giây</option><option value="60" selected>1 phút</option><option value="180">3 phút</option><option value="300">5 phút</option><option value="600">10 phút</option></select></div></div>
+<div class="row"><div><label for="look">Phong cách hình ảnh</label><select id="look"><option>Điện ảnh chân thực</option><option>Hoạt hình 3D</option><option>Anime</option><option>Hoạt hình 2D</option><option>Tài liệu</option><option>Cyberpunk</option><option>Fantasy</option></select></div><div><label for="voice">Giọng đọc</label><select id="voice"><option>Tiếng Việt — tự chọn</option><option>Giọng nữ</option><option>Giọng nam</option><option>Không cần lời đọc</option></select></div></div>
+<label for="provider">Chiến lược AI</label><select id="provider"><option value="auto">✦ Tự động phối hợp nhiều AI (khuyên dùng)</option><option value="openai">OpenAI cho cả 3 công đoạn</option><option value="gemini">Google Gemini cho cả 3 công đoạn</option><option value="anthropic">Anthropic Claude cho cả 3 công đoạn</option></select>
+<div class="hint">Tự động: OpenAI viết kịch bản · Gemini làm storyboard · Claude tạo prompt hình ảnh/video. Nếu một nhà cung cấp chưa có khóa, hệ thống thử nhà cung cấp khác đã cấu hình.</div>
+<button class="btn full" id="make" onclick="makeFilm()">✦ Bắt đầu quy trình Multi-AI</button>
+<button class="btn ghost full" type="button" onclick="makeOfflineDraft()">Tạo bản nháp offline (không dùng AI)</button>
+<div id="runStatus" class="status" aria-live="polite">Đang kiểm tra kết nối máy chủ...</div>
 </section>
 <aside class="card">
-<h2>🚀 Quy trình sản xuất</h2>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div id="stages">
-<div class="stage"><span class="dot"></span> 1. Phát triển ý tưởng</div>
-<div class="stage"><span class="dot"></span> 2. Viết kịch bản</div>
-<div class="stage"><span class="dot"></span> 3. Chia cảnh quay</div>
-<div class="stage"><span class="dot"></span> 4. Chuẩn bị hình ảnh & giọng đọc</div>
-<div class="stage"><span class="dot"></span> 5. Sẵn sàng xuất bản</div>
-</div>
-<div class="notice"><b>Lưu ý minh bạch:</b> Đây là bản nền miễn phí. Hiện tại website tạo kịch bản/phân cảnh và tệp văn bản; chưa tự sinh video AI thật. Muốn tạo video, hình ảnh AI và ghép phim tự động cần kết nối dịch vụ AI có API, có thể có giới hạn miễn phí hoặc tính phí.</div>
-</aside>
-</div>
-<section class="card output" id="output">
-<h2>📽️ Bản kế hoạch phim của bạn</h2><div id="result"></div>
-<div class="actions"><button class="btn" onclick="downloadScript()">⬇ Tải kịch bản (.txt)</button><button class="btn secondary" onclick="copyScript()">Sao chép nội dung</button><button class="btn secondary" onclick="speak()">🔊 Nghe thử lời dẫn</button></div>
+<h2>🧠 Trung tâm AI</h2><div class="status" id="apiStatus">Đang kiểm tra cấu hình nhà cung cấp...</div>
+<div class="provider-grid"><div class="provider"><b><span class="lamp" id="lamp-openai"></span>OpenAI</b><span id="state-openai">Chưa rõ trạng thái</span><div class="small">Biên kịch</div></div><div class="provider"><b><span class="lamp" id="lamp-gemini"></span>Gemini</b><span id="state-gemini">Chưa rõ trạng thái</span><div class="small">Storyboard</div></div><div class="provider"><b><span class="lamp" id="lamp-anthropic"></span>Claude</b><span id="state-anthropic">Chưa rõ trạng thái</span><div class="small">Prompt hình ảnh</div></div></div>
+<h2 style="margin-top:22px">⚙️ Quy trình sản xuất</h2><div class="progress"><div class="bar" id="bar"></div></div><div id="stages"><div class="stage"><span class="dot"></span>1. Phân tích ý tưởng</div><div class="stage"><span class="dot"></span>2. Viết kịch bản — AI biên kịch</div><div class="stage"><span class="dot"></span>3. Storyboard — AI đạo diễn</div><div class="stage"><span class="dot"></span>4. Prompt hình ảnh/video — AI thiết kế</div><div class="stage"><span class="dot"></span>5. Hoàn tất hồ sơ tiền kỳ</div></div>
+<div class="notice"><b>Minh bạch:</b> vF kết nối API AI thật khi bạn cấu hình khóa ở Vercel. Phiên bản này tạo kịch bản, storyboard và prompt sản xuất; chưa tự render ảnh/video hoặc ghép MP4. Các dịch vụ tạo ảnh/video cần tích hợp riêng ở giai đoạn tiếp theo.</div>
+</aside></div>
+<section class="card output hidden" id="output"><div class="result-head"><h2>📽️ Hồ sơ tiền kỳ phim</h2><span class="tag" id="resultMode">MULTI-AI</span></div>
+<div class="result-block"><h3>1. Kịch bản</h3><div class="small" id="scriptProvider"></div><pre id="scriptResult"></pre></div>
+<div class="result-block"><h3>2. Storyboard / phân cảnh</h3><div class="small" id="storyProvider"></div><pre id="storyResult"></pre></div>
+<div class="result-block"><h3>3. Prompt hình ảnh & video</h3><div class="small" id="visualProvider"></div><pre id="visualResult"></pre></div>
+<label for="scriptEditor">Bản tổng hợp có thể chỉnh sửa</label><textarea id="scriptEditor" style="min-height:260px"></textarea>
+<div class="actions"><button class="btn" onclick="downloadScript()">⬇ Tải hồ sơ TXT</button><button class="btn secondary" onclick="copyScript()">Sao chép</button><button class="btn secondary" onclick="speak()">🔊 Nghe thử</button><button class="btn secondary" onclick="saveProject()">💾 Lưu dự án</button></div>
 </section>
-<footer>QUANG AI STUDIO · Bản thử nghiệm miễn phí · Dự án của bạn</footer>
+<footer>QUANG AI STUDIO · vF Multi-AI · Bản phát triển</footer>
 </main>
 <script>
-let currentText='';
-function makeFilm(){
- const idea=document.getElementById('idea').value.trim();
- if(!idea){alert('Bạn hãy nhập ý tưởng phim trước nhé.');document.getElementById('idea').focus();return;}
- const btn=document.getElementById('make');btn.disabled=true;btn.textContent='Đang xây dựng kịch bản...';
- const stages=[...document.querySelectorAll('.stage')],bar=document.getElementById('bar');
- stages.forEach(x=>x.classList.remove('done'));bar.style.width='0%';
- let i=0;const timer=setInterval(()=>{
-  if(i>0)stages[i-1].classList.add('done');
-  if(i<5){bar.style.width=((i+1)*20)+'%';i++;}
-  else{clearInterval(timer);stages[4].classList.add('done');build(idea);btn.disabled=false;btn.textContent='✦ Tạo kịch bản & phân cảnh';}
- },280);
-}
-function build(idea){
- const genre=document.getElementById('genre').value,look=document.getElementById('look').value;
- const mins=Number(document.getElementById('length').value),count=Math.max(3,Math.min(10,Math.round(mins/12)));
- const clean=idea.replace(/[<>]/g,'');
- const beats=[
- ['MỞ ĐẦU','Giới thiệu nhân vật chính, bối cảnh và một chi tiết bất thường khiến khán giả tò mò.'],
- ['BIẾN CỐ','Một sự kiện bất ngờ phá vỡ cuộc sống bình thường. Nhân vật buộc phải hành động.'],
- ['HÀNH TRÌNH','Nhân vật tìm kiếm câu trả lời, gặp trở ngại và khám phá manh mối mới.'],
- ['CAO TRÀO','Mọi lựa chọn dẫn đến một tình huống căng thẳng. Nhân vật phải đưa ra quyết định quan trọng.'],
- ['KẾT THÚC','Giải quyết xung đột, cho thấy sự thay đổi của nhân vật và để lại dư âm.']];
- let scenes='';
- for(let n=0;n<count;n++){
-  const b=beats[Math.min(4,Math.floor(n*5/count))];
-  scenes+=`<div class="scene"><strong>CẢNH ${n+1} — ${b[0]}</strong><p><b>Hình ảnh:</b> ${b[1]} Phong cách: ${look.toLowerCase()}.</p><p><b>Diễn biến:</b> Câu chuyện “${clean}” được phát triển theo hướng ${genre.toLowerCase()}, tập trung vào hành động và cảm xúc của nhân vật.</p><p><b>Lời dẫn gợi ý:</b> “Mọi chuyện bắt đầu từ một khoảnh khắc không ai ngờ tới...”</p><p><b>Âm thanh:</b> Nhạc nền ${n===3?'dồn dập, tăng nhịp':'điện ảnh, phù hợp cảm xúc cảnh'}.</p></div>`;
- }
- currentText=`QUANG AI STUDIO — KẾ HOẠCH PHIM\nÝ tưởng: ${clean}\nThể loại: ${genre}\nPhong cách: ${look}\nThời lượng: ${mins} giây\n\nTÓM TẮT\n${clean}\n\n${beats.map((b,i)=>`${i+1}. ${b[0]}: ${b[1]}`).join('\n')}\n\nPHÂN CẢNH\n`+Array.from({length:count},(_,n)=>`CẢNH ${n+1}\n${beats[Math.min(4,Math.floor(n*5/count))][1]}\nÝ tưởng: ${clean}\n`).join('\n');
- document.getElementById('result').innerHTML=`<p><b>Ý tưởng:</b> ${escapeHtml(clean)}</p><p><b>Thể loại:</b> ${genre} · <b>Thời lượng:</b> ${mins} giây · <b>Phong cách:</b> ${look}</p><h3>Tóm tắt câu chuyện</h3><p>${escapeHtml(clean)} Câu chuyện được triển khai theo cấu trúc mở đầu, biến cố, hành trình, cao trào và kết thúc.</p><h3>Phân cảnh đề xuất</h3>${scenes}`;
- const out=document.getElementById('output');out.style.display='block';out.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function downloadScript(){if(!currentText)return;const blob=new Blob([currentText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kich-ban-quang-ai-studio.txt';a.click();URL.revokeObjectURL(a.href);}
-async function copyScript(){if(!currentText)return;try{await navigator.clipboard.writeText(currentText);alert('Đã sao chép kịch bản.');}catch(e){alert('Trình duyệt không cho phép sao chép tự động.');}}
-function speak(){const text=document.getElementById('idea').value.trim();if(!text)return; if(!('speechSynthesis'in window)){alert('Trình duyệt này chưa hỗ trợ đọc văn bản.');return;}const u=new SpeechSynthesisUtterance('Mọi chuyện bắt đầu từ câu chuyện sau đây. '+text);u.lang='vi-VN';speechSynthesis.cancel();speechSynthesis.speak(u);}
+let currentMode='auto', outputs={script:'',storyboard:'',visual:''};const $=id=>document.getElementById(id);
+function projectData(){return {app:'QUANG AI STUDIO',version:3,savedAt:new Date().toISOString(),projectName:$('projectName').value,idea:$('idea').value,genre:$('genre').value,length:$('length').value,look:$('look').value,voice:$('voice').value,provider:$('provider').value,outputs,script:$('scriptEditor').value};}
+function applyProject(d){$('projectName').value=d.projectName||'';$('idea').value=d.idea||'';$('genre').value=d.genre||'Phiêu lưu';$('length').value=String(d.length||60);$('look').value=d.look||'Điện ảnh chân thực';$('voice').value=d.voice||'Tiếng Việt — tự chọn';$('provider').value=d.provider||'auto';outputs=d.outputs||{script:d.script||'',storyboard:'',visual:''};$('scriptEditor').value=d.script||[outputs.script,outputs.storyboard,outputs.visual].filter(Boolean).join('\n\n');renderOutputs();}
+function renderOutputs(){[['script','scriptResult'],['storyboard','storyResult'],['visual','visualResult']].forEach(([k,id])=>$(id).textContent=outputs[k]||'Chưa có nội dung.');$('output').classList.toggle('hidden',!Object.values(outputs).some(Boolean));}
+function saveProject(){try{localStorage.setItem('quang-ai-studio-project',JSON.stringify(projectData()));$('saveStatus').textContent='Đã lưu dự án trên trình duyệt này.';}catch(e){$('saveStatus').textContent='Không thể lưu trong trình duyệt.';}}
+function exportProject(){const blob=new Blob([JSON.stringify(projectData(),null,2)],{type:'application/json'});downloadBlob(blob,'quang-ai-studio-project.json');}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);}
+function importProject(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='QUANG AI STUDIO')throw Error();applyProject(d);$('saveStatus').textContent='Đã nhập dự án. Bấm Lưu để lưu trên thiết bị.';}catch(e){alert('Tệp dự án không hợp lệ.');}ev.target.value='';};r.readAsText(f);}
+function setStatus(msg,type=''){const el=$('runStatus');el.textContent=msg;el.className='status '+type;}
+async function checkApi(){try{const r=await fetch('/api/generate',{method:'GET'});if(!r.ok)throw Error('API không phản hồi');const d=await r.json();$('apiStatus').textContent=d.ok?'Máy chủ AI đã sẵn sàng. Trạng thái khóa được kiểm tra an toàn phía máy chủ.':'Chưa sẵn sàng';for(const p of ['openai','gemini','anthropic']){$('lamp-'+p).classList.toggle('on',!!d.configured?.[p]);$('state-'+p).textContent=d.configured?.[p]?'Đã cấu hình API key':'Chưa cấu hình key';}if(!Object.values(d.configured||{}).some(Boolean)){$('apiStatus').textContent='Máy chủ đã chạy nhưng chưa có API key. Hãy thêm khóa trong Vercel Environment Variables.';$('apiStatus').className='status warn';}else $('apiStatus').className='status good';}catch(e){$('apiStatus').textContent='Chưa kết nối được /api/generate. Hãy triển khai bản vF lên Vercel và cấu hình API key.';$('apiStatus').className='status warn';['openai','gemini','anthropic'].forEach(p=>$('state-'+p).textContent='Chưa kết nối');}}
+function updateStage(n){const stages=[...document.querySelectorAll('.stage')];stages.forEach((s,i)=>{s.classList.toggle('done',i<n);s.classList.toggle('active',i===n);});$('bar').style.width=(n*20)+'%';}
+async function callAI(task,project){const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,project,provider:$('provider').value})});let d={};try{d=await r.json();}catch(e){}if(!r.ok)throw Error(d.error||`Lỗi API ${r.status}`);return d;}
+async function makeFilm(){const idea=$('idea').value.trim();if(!idea){alert('Hãy nhập ý tưởng phim trước.');$('idea').focus();return;}const btn=$('make');btn.disabled=true;btn.textContent='AI đang phối hợp...';outputs={script:'',storyboard:'',visual:''};$('output').classList.remove('hidden');renderOutputs();const project={name:$('projectName').value.trim(),idea,genre:$('genre').value,duration:Number($('length').value),look:$('look').value,voice:$('voice').value,sceneCount:Math.max(3,Math.min(16,Math.round(Number($('length').value)/30)))};try{
+ updateStage(1);setStatus('Đang gửi ý tưởng đến AI biên kịch...');const a=await callAI('script',project);outputs.script=a.output;$('scriptProvider').textContent=`Nhà cung cấp: ${a.provider} · Mô hình: ${a.model}`;renderOutputs();updateStage(2);
+ setStatus('Kịch bản đã có. AI đạo diễn đang chia cảnh...','good');const b=await callAI('storyboard',{...project,script:outputs.script});outputs.storyboard=b.output;$('storyProvider').textContent=`Nhà cung cấp: ${b.provider} · Mô hình: ${b.model}`;renderOutputs();updateStage(3);
+ setStatus('Storyboard đã có. AI thiết kế đang viết prompt hình ảnh/video...','good');const c=await callAI('visual',{...project,script:outputs.script,storyboard:outputs.storyboard});outputs.visual=c.output;$('visualProvider').textContent=`Nhà cung cấp: ${c.provider} · Mô hình: ${c.model}`;renderOutputs();updateStage(5);
+ $('resultMode').textContent=$('provider').value==='auto'?'AUTO MULTI-AI':$('provider').value.toUpperCase();$('scriptEditor').value=`QUANG AI STUDIO — HỒ SƠ TIỀN KỲ\nTên dự án: ${project.name||'Chưa đặt tên'}\nÝ tưởng: ${idea}\nThể loại: ${project.genre}\nThời lượng: ${project.duration} giây\nPhong cách: ${project.look}\n\n========== KỊCH BẢN (${a.provider}) ==========\n${outputs.script}\n\n========== STORYBOARD (${b.provider}) ==========\n${outputs.storyboard}\n\n========== PROMPT HÌNH ẢNH / VIDEO (${c.provider}) ==========\n${outputs.visual}`;setStatus('Hoàn tất 3 công đoạn Multi-AI. Bạn có thể chỉnh sửa và lưu hồ sơ.','good');$('output').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){setStatus('Chưa hoàn tất: '+e.message,'bad');if(Object.values(outputs).some(Boolean)){$('scriptEditor').value=[outputs.script,outputs.storyboard,outputs.visual].filter(Boolean).join('\n\n');renderOutputs();} }finally{btn.disabled=false;btn.textContent='✦ Bắt đầu quy trình Multi-AI';}}
+function makeOfflineDraft(){const idea=$('idea').value.trim();if(!idea){alert('Hãy nhập ý tưởng phim trước.');return;}const t=`BẢN NHÁP OFFLINE — KHÔNG PHẢI NỘI DUNG DO AI TẠO\nÝ tưởng: ${idea}\nThể loại: ${$('genre').value}\nThời lượng: ${$('length').value} giây\n\nCẤU TRÚC GỢI Ý\n1. Mở đầu: giới thiệu nhân vật và bối cảnh.\n2. Biến cố: sự kiện làm thay đổi trạng thái ban đầu.\n3. Phát triển: nhân vật hành động, gặp trở ngại và khám phá thông tin.\n4. Cao trào: lựa chọn hoặc xung đột quan trọng nhất.\n5. Kết thúc: giải quyết xung đột và để lại dư âm.\n\nĐây là khung gợi ý cơ bản. Kết nối API AI để tạo kịch bản cá nhân hóa.`;outputs={script:t,storyboard:'',visual:''};$('scriptProvider').textContent='Tạo cục bộ trong trình duyệt — không gọi AI';renderOutputs();$('scriptEditor').value=t;setStatus('Đã tạo bản nháp offline. Nội dung này không phải kết quả AI.','warn');updateStage(5);}
+function downloadScript(){const t=$('scriptEditor').value;if(t)downloadBlob(new Blob([t],{type:'text/plain;charset=utf-8'}),'quang-ai-studio-ho-so.txt');}
+async function copyScript(){try{await navigator.clipboard.writeText($('scriptEditor').value);setStatus('Đã sao chép hồ sơ.','good');}catch(e){setStatus('Không thể tự sao chép. Hãy chọn nội dung trong ô chỉnh sửa.','warn');}}
+function speak(){const t=$('scriptEditor').value;if(!t)return;if(!('speechSynthesis'in window)){alert('Trình duyệt chưa hỗ trợ đọc văn bản.');return;}const u=new SpeechSynthesisUtterance(t.slice(0,5000));u.lang='vi-VN';speechSynthesis.cancel();speechSynthesis.speak(u);}
+window.addEventListener('DOMContentLoaded',()=>{try{const s=localStorage.getItem('quang-ai-studio-project');if(s){applyProject(JSON.parse(s));$('saveStatus').textContent='Đã khôi phục dự án gần nhất.';}}catch(e){}checkApi();});
 </script>
 </body></html>
