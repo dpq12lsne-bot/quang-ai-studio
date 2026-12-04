@@ -1,8 +1,0 @@
-{
-  "name": "quang-ai-studio-v7",
-  "version": "7.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "vercel dev"
-  }
-}
